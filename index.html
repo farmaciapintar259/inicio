@@ -2,198 +2,333 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- ETIQUETA PARA OCULTAR SOLO ESTE DOMINIO DE GOOGLE -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
 <title>Farmacia Pintar</title>
-
 <style>
-body {
-    margin: 0;
-    font-family: Arial;
-    background: linear-gradient(135deg, #0f172a, #020617);
-    color: white;
-    padding-bottom: 40px; 
+:root{
+  --bg:#000; --text:#f5f5f7; --muted:rgba(245,245,247,.6);
+  --glass:rgba(255,255,255,.07); --glass-hover:rgba(255,255,255,.13);
+  --stroke:rgba(255,255,255,.14); --shadow:0 10px 40px rgba(0,0,0,.45);
+  --orb1:#0a84ff; --orb2:#bf5af2; --orb3:#30d158;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
-
-/* HEADER */
-.top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px;
-    background: rgba(0,0,0,0.3);
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#f5f5f7; --text:#1d1d1f; --muted:rgba(29,29,31,.6);
+    --glass:rgba(255,255,255,.6); --glass-hover:rgba(255,255,255,.9);
+    --stroke:rgba(0,0,0,.08); --shadow:0 10px 40px rgba(0,0,0,.08);
+  }
 }
-
-h1 {
-    margin: 0;
-    font-size: 1.5rem;
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{
+  margin:0;min-height:100%;font-family:var(--font);color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0) 0 calc(60px + env(safe-area-inset-bottom,0));
 }
-
-/* GRID */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
-    padding: 20px;
+/* Fondo con luces difuminadas */
+.orbs{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:linear-gradient(160deg,#021219 0%,#042a33 38%,#071a3a 70%,#0b0b2a 100%);
 }
-
-.btn {
-    padding: 25px 15px;
-    border-radius: 12px;
-    text-align: center;
-    text-decoration: none;
-    color: white;
-    font-weight: bold;
-    transition: 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+.orbs .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+.orbs .b1{width:60vmax;height:60vmax;background:radial-gradient(circle,#00e5b0,transparent 65%);top:-25vmax;left:-20vmax;animation:d1 22s ease-in-out infinite alternate}
+.orbs .b2{width:55vmax;height:55vmax;background:radial-gradient(circle,#0a84ff,transparent 65%);top:20%;right:-25vmax;animation:d2 26s ease-in-out infinite alternate}
+.orbs .b3{width:50vmax;height:50vmax;background:radial-gradient(circle,#8b5cf6,transparent 65%);bottom:-28vmax;left:15%;animation:d3 30s ease-in-out infinite alternate}
+/* Malla tecnológica */
+.orbs .mesh{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(120,255,230,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,255,230,.08) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);
 }
-
-.btn:hover {
-    transform: scale(1.05);
+/* Cruces de farmacia flotando */
+.orbs .cx{position:absolute;width:var(--s);height:var(--s);opacity:.22;animation:fl var(--t) ease-in-out infinite alternate}
+.orbs .cx::before,.orbs .cx::after{content:"";position:absolute;background:linear-gradient(145deg,#7dffe0,#4cc9ff);border-radius:3px;box-shadow:0 0 18px rgba(0,229,176,.7)}
+.orbs .cx::before{left:35%;right:35%;top:0;bottom:0}
+.orbs .cx::after{top:35%;bottom:35%;left:0;right:0}
+/* Latido (ECG) */
+.orbs .ecg{position:absolute;left:0;bottom:6%;width:100%;height:120px;opacity:.5}
+.orbs .ecg path{fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:420 1580;filter:drop-shadow(0 0 6px #2dd4bf);animation:ecg 6s linear infinite}
+.orbs .ecg .base{stroke:rgba(94,234,212,.12);stroke-dasharray:none;filter:none;animation:none}
+@keyframes d1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
+@keyframes d2{to{transform:translate(-20vmax,-10vmax) scale(1.1)}}
+@keyframes d3{to{transform:translate(14vmax,-14vmax) scale(1.2)}}
+@keyframes fl{to{transform:translateY(-34px) rotate(25deg)}}
+@keyframes ecg{from{stroke-dashoffset:420}to{stroke-dashoffset:-1580}}
+@media (prefers-color-scheme:light){
+  .orbs{background:linear-gradient(160deg,#eafff8 0%,#e3f4ff 45%,#efe9ff 100%)}
+  .orbs .blob{opacity:.4}
+  .orbs .mesh{background-image:linear-gradient(rgba(0,120,110,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,120,110,.08) 1px,transparent 1px)}
+  .orbs .cx{opacity:.3}
 }
+@media (prefers-reduced-motion:reduce){.orbs *{animation:none!important}}
 
-/* COLORES ÚNICOS PARA CADA BOTÓN PRINCIPAL */
-.c-recepcion  { background: #f59e0b; } /* Naranja */
-.c-youtube    { background: #ef4444; } /* Rojo (Requerido) */
-.c-mercadop   { background: #009ee3; } /* Azul (Requerido) */
-.c-genericos  { background: #8b5cf6; } /* Violeta claro */
-.c-pami       { background: #06b6d4; } /* Cian */
-.c-colegio    { background: #22c55e; } /* Verde (Requerido) */
-.c-plataforma { background: #475569; } /* Gris oscuro */
-.c-iosfa-r    { background: #14b8a6; } /* Verde azulado */
-.c-iosfa-a    { background: #d946ef; } /* Fucsia */
-.c-silfab     { background: #0ea5e9; } /* Celeste */
-.c-meppes     { background: #f43f5e; } /* Rosa fuerte */
-.c-turnos     { background: #3b82f6; } /* Azul claro */
-.c-farmasun   { background: #64748b; } /* Gris azulado */
-.c-mail       { background: #f97316; } /* Naranja fuerte */
-.c-osde       { background: #9333ea; } /* Púrpura */
-.c-rozman     { background: #10b981; } /* Verde esmeralda */
-
-/* ESTILOS DEL MODAL (VENTANA EMERGENTE) */
-.modal-overlay {
-    display: none; /* Oculto por defecto */
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.8);
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
+/* Barra superior de vidrio */
+.nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px clamp(18px,4vw,48px);
+  background:var(--glass);border-bottom:1px solid var(--stroke);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);
 }
-
-.modal-content {
-    background: #1e293b;
-    padding: 30px;
-    border-radius: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    width: 90%;
-    max-width: 400px;
-    position: relative;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+.brand span{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;
+  background:linear-gradient(145deg,#30d158,#0a84ff);box-shadow:0 4px 12px rgba(10,132,255,.4);
 }
+#clock{font-variant-numeric:tabular-nums;font-weight:500;color:var(--muted);font-size:.95rem}
 
-.modal-content h2 {
-    margin-top: 0;
-    text-align: center;
-    font-size: 1.2rem;
+main{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.hero{padding:clamp(36px,7vw,72px) 0 8px}
+.hero h1{margin:0;font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.hero p{margin:10px 0 0;color:var(--muted);font-size:clamp(1rem,2.2vw,1.25rem);text-transform:capitalize}
+
+/* Buscador */
+.search{
+  margin:28px 0 8px;display:flex;align-items:center;gap:10px;
+  padding:0 16px;height:48px;border-radius:14px;max-width:440px;
+  background:var(--glass);border:1px solid var(--stroke);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  transition:box-shadow .2s,border-color .2s;
 }
+.search:focus-within{border-color:#0a84ff;box-shadow:0 0 0 4px rgba(10,132,255,.25)}
+.search svg{width:18px;height:18px;flex:none;opacity:.55}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:1rem}
+.search input::placeholder{color:var(--muted)}
 
-.close-btn {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    color: white;
-    font-size: 25px;
-    cursor: pointer;
-    font-weight: bold;
+/* Secciones */
+section{margin-top:38px}
+section h2{margin:0 0 14px 4px;font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+
+/* Tarjetas */
+.card{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  min-height:140px;padding:22px 12px;border-radius:24px;text-align:center;text-decoration:none;
+  color:var(--text);font:inherit;font-weight:600;font-size:.95rem;letter-spacing:-.01em;cursor:pointer;
+  background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--shadow);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .35s;
 }
-
-/* COLORES BOTONES DEL MODAL */
-.btn-verde { background: #22c55e; }
-.btn-rojo { background: #ef4444; }
-
-/* FOOTER / ÚLTIMO CAMBIO */
-.footer-fecha {
-    position: fixed;
-    bottom: 10px;
-    right: 15px;
-    font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.4); 
-    z-index: 500;
+button.card{appearance:none}
+.card::after{ /* brillo suave en el borde superior */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 40%);opacity:.6;
 }
+.card:hover{transform:translateY(-4px) scale(1.025);background:var(--glass-hover);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.card:active{transform:scale(.97)}
+.card:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+.ico{
+  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;
+  background:var(--g);box-shadow:0 8px 20px -6px var(--c),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.card[hidden],section[hidden]{display:none}
 
+/* Colores por botón */
+.t-cofasa{--g:linear-gradient(145deg,#ffb340,#ff9500);--c:#ff9500}
+.t-youtube{--g:linear-gradient(145deg,#ff6961,#ff3b30);--c:#ff3b30}
+.t-mp{--g:linear-gradient(145deg,#32c5ff,#009ee3);--c:#009ee3}
+.t-gen{--g:linear-gradient(145deg,#c084fc,#8b5cf6);--c:#8b5cf6}
+.t-pami{--g:linear-gradient(145deg,#4dd0e1,#06b6d4);--c:#06b6d4}
+.t-colegio{--g:linear-gradient(145deg,#5ee27f,#30d158);--c:#30d158}
+.t-plat{--g:linear-gradient(145deg,#8e9aaf,#475569);--c:#475569}
+.t-iosfar{--g:linear-gradient(145deg,#40e0d0,#14b8a6);--c:#14b8a6}
+.t-iosfaa{--g:linear-gradient(145deg,#f07cf7,#d946ef);--c:#d946ef}
+.t-silfab{--g:linear-gradient(145deg,#5ac8fa,#0ea5e9);--c:#0ea5e9}
+.t-meppes{--g:linear-gradient(145deg,#ff7a93,#f43f5e);--c:#f43f5e}
+.t-turnos{--g:linear-gradient(145deg,#5ea8ff,#0a84ff);--c:#0a84ff}
+.t-farmasun{--g:linear-gradient(145deg,#94a3b8,#64748b);--c:#64748b}
+.t-mail{--g:linear-gradient(145deg,#ffa05c,#f97316);--c:#f97316}
+.t-osde{--g:linear-gradient(145deg,#b66bff,#9333ea);--c:#9333ea}
+.t-rozman{--g:linear-gradient(145deg,#34d9a5,#10b981);--c:#10b981}
+
+.empty{display:none;text-align:center;color:var(--muted);padding:60px 0}
+
+/* Ventana emergente */
+.modal{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+}
+.modal.open{opacity:1;visibility:visible}
+.sheet{
+  position:relative;width:100%;max-width:420px;padding:28px 22px 22px;border-radius:28px;
+  background:var(--glass);border:1px solid var(--stroke);box-shadow:0 30px 80px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:saturate(180%) blur(40px);backdrop-filter:saturate(180%) blur(40px);
+  background-color:rgba(40,40,45,.55);
+  transform:translateY(24px) scale(.96);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme:light){.sheet{background-color:rgba(255,255,255,.75)}}
+.modal.open .sheet{transform:none}
+.sheet h3{margin:0 0 4px;text-align:center;font-size:1.3rem;letter-spacing:-.02em}
+.sheet p{margin:0 0 20px;text-align:center;color:var(--muted);font-size:.9rem}
+.close{
+  position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--glass-hover);color:var(--text);font-size:18px;line-height:1;display:grid;place-items:center;
+}
+.opt{
+  display:flex;flex-direction:column;gap:2px;padding:15px 18px;margin-top:10px;border-radius:16px;
+  text-decoration:none;color:#fff;font-weight:600;transition:transform .25s,filter .25s;
+}
+.opt small{font-weight:400;opacity:.85;font-size:.8rem}
+.opt:hover{transform:scale(1.02);filter:brightness(1.08)}
+.opt:active{transform:scale(.98)}
+.opt:focus-visible,.close:focus-visible{outline:3px solid #0a84ff;outline-offset:2px}
+.opt.ok{background:linear-gradient(145deg,#34d058,#22a447)}
+.opt.no{background:linear-gradient(145deg,#ff6961,#e0352b)}
+
+.footer-fecha{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0));right:16px;font-size:.72rem;color:var(--muted);opacity:.8;z-index:40}
+
+/* Aparición inicial única */
+@media (prefers-reduced-motion:no-preference){
+  .hero,.search,section{animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+  .search{animation-delay:.08s}section:nth-of-type(1){animation-delay:.14s}
+  section:nth-of-type(2){animation-delay:.2s}section:nth-of-type(3){animation-delay:.26s}section:nth-of-type(4){animation-delay:.32s}
+  @keyframes in{from{opacity:0;transform:translateY(16px)}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
-
-<div class="top">
-    <h1>💊 Farmacia Pintar</h1>
-    <span id="clock"></span>
+<div class="orbs" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="mesh"></div>
+  <span class="cx" style="--s:46px;--t:9s;left:8%;top:22%"></span>
+  <span class="cx" style="--s:28px;--t:12s;left:82%;top:14%"></span>
+  <span class="cx" style="--s:64px;--t:15s;left:90%;top:62%"></span>
+  <span class="cx" style="--s:34px;--t:11s;left:14%;top:70%"></span>
+  <span class="cx" style="--s:22px;--t:8s;left:48%;top:48%"></span>
+  <svg class="ecg" viewBox="0 0 2000 120" preserveAspectRatio="none">
+    <path class="base" d="M0 60H500l30-8 20 8h60l25-50 35 100 30-60 20 10h280l30-8 20 8h60l25-50 35 100 30-60 20 10h840"/>
+    <path d="M0 60H500l30-8 20 8h60l25-50 35 100 30-60 20 10h280l30-8 20 8h60l25-50 35 100 30-60 20 10h840"/>
+  </svg>
 </div>
 
-<div class="grid">
-    <a class="btn c-recepcion" href="https://docs.google.com/forms/d/e/1FAIpQLSdUhc3wLRfU9C6QzU5G2EuIo4CeXpHN_tO_REw4JvWJ__hsvA/viewform" target="_blank">RECEPCION COFASA</a>
-    <a class="btn c-youtube" href="https://www.youtube.com/" target="_blank">YOUTUBE</a>
-    <a class="btn c-mercadop" href="https://www.mercadopago.com.ar/collections" target="_blank">MERCADO PAGO</a>
-    <a class="btn c-genericos" href="https://script.google.com/macros/s/AKfycbxlVmWygkEfgFNjsMxxn1XsRvmKaCkixNy_CS37VrizWEJFAGQK1WhAKwoTtj0Tc6gT/exec" target="_blank">GENÉRICOS</a>
-    <a class="btn c-pami" href="https://script.google.com/macros/s/AKfycbzUO-P6VCYTYm2HUQpFC80pgUK7S01iYqx8qgHJ3xQByjxCifHYdcCuysrpxgPDRK8K5A/exec" target="_blank">AFILIADOS PAMI</a>
-    <a class="btn c-colegio" href="https://www.colfarmaonline.org.ar" target="_blank">COLEGIO</a>
-    
-    <a class="btn c-plataforma" onclick="abrirModal(event)">PLATAFORMA</a>
-    
-    <a class="btn c-iosfa-r" href="https://www.misvalidaciones.com.ar/" target="_blank">IOSFA RECETAS</a>
-    <a class="btn c-iosfa-a" href="https://validador.iosfa.gob.ar/ValidadorSUA1" target="_blank">IOSFA AFILIADO</a>
-    <a class="btn c-silfab" href="https://silfab.turnosdefarmacias.info" target="_blank">SILFAB</a>
-    <a class="btn c-meppes" href="http://sistemasl.ioma.gba.gov.ar/sistemas/meppes_farmacias/index.php" target="_blank">MEPPES</a>
-    <a class="btn c-turnos" href="https://turnos.farmaciapintar.uk" target="_blank">TURNOS</a>
-    <a class="btn c-farmasun" href="https://app.drogueriafarmasun.com.ar/login" target="_blank">FARMASUN</a>
-    <a class="btn c-mail" href="https://mail.google.com/mail/u/1/" target="_blank">MAIL</a>
-    <a class="btn c-osde" href="https://extranet.osde.com.ar/" target="_blank">OSDE</a>
-    <a class="btn c-rozman" href="https://script.google.com/macros/s/AKfycbxIJEUw-NSdU41qkWa_0bLOaMC6sJkUIHcQDY7kHefdHvue43ifRPthSPBSFrJoHFg8/exec" target="_blank">ROZMAN</a>
-</div>
+<header class="nav">
+  <div class="brand"><span>💊</span>Farmacia Pintar</div>
+  <span id="clock"></span>
+</header>
 
-<div class="modal-overlay" id="modalPlataforma" onclick="cerrarModal(event)">
-    <div class="modal-content" onclick="event.stopPropagation()">
-        <span class="close-btn" onclick="cerrarModal(event)">&times;</span>
-        <h2>Opciones de Plataforma</h2>
-        
-        <a class="btn btn-verde" href="http://pedido1.cofasa.com.ar/Account/LogOn?ReturnUrl=%2f" target="_blank" onclick="cerrarModalLink()">PEDIDO 1</a>
-        <a class="btn btn-rojo" href="http://pedido2.cofasa.com.ar/Account/LogOn?ReturnUrl=%2f" target="_blank" onclick="cerrarModalLink()">PEDIDO 2 (NO USAR SI ANDA EL 1)</a>
-        <a class="btn btn-rojo" href="http://servicios.cofasa.com.ar/COFASA/Home/SeleccionarCliente?Areas=COFASA" target="_blank" onclick="cerrarModalLink()">PEDIDO 3 (NO USAR SI ANDAN LOS OTROS DOS)</a>
+<main>
+  <div class="hero">
+    <h1 id="saludo">Hola</h1>
+    <p id="fecha"></p>
+  </div>
+
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar acceso…" autocomplete="off" aria-label="Buscar acceso">
+  </label>
+
+  <section>
+    <h2>Más usados</h2>
+    <div class="grid">
+      <a class="card t-cofasa" href="https://docs.google.com/forms/d/e/1FAIpQLSdUhc3wLRfU9C6QzU5G2EuIo4CeXpHN_tO_REw4JvWJ__hsvA/viewform" target="_blank" rel="noopener"><span class="ico">📦</span>Recepción Cofasa</a>
+      <button class="card t-plat" type="button" onclick="abrirModal()"><span class="ico">🛒</span>Plataforma</button>
+      <a class="card t-gen" href="https://script.google.com/macros/s/AKfycbxlVmWygkEfgFNjsMxxn1XsRvmKaCkixNy_CS37VrizWEJFAGQK1WhAKwoTtj0Tc6gT/exec" target="_blank" rel="noopener"><span class="ico">💊</span>Genéricos</a>
+      <a class="card t-colegio" href="https://www.colfarmaonline.org.ar" target="_blank" rel="noopener"><span class="ico">🎓</span>Colegio</a>
+      <a class="card t-mp" href="https://www.mercadopago.com.ar/collections" target="_blank" rel="noopener"><span class="ico">💳</span>Mercado Pago</a>
+      <a class="card t-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="ico">▶️</span>YouTube</a>
     </div>
+  </section>
+
+  <section>
+    <h2>Pedidos y droguerías</h2>
+    <div class="grid">
+      <a class="card t-cofasa" href="https://docs.google.com/forms/d/e/1FAIpQLSdUhc3wLRfU9C6QzU5G2EuIo4CeXpHN_tO_REw4JvWJ__hsvA/viewform" target="_blank" rel="noopener"><span class="ico">📦</span>Recepción Cofasa</a>
+      <button class="card t-plat" type="button" onclick="abrirModal()"><span class="ico">🛒</span>Plataforma</button>
+      <a class="card t-farmasun" href="https://app.drogueriafarmasun.com.ar/login" target="_blank" rel="noopener"><span class="ico">🚚</span>Farmasun</a>
+      <a class="card t-rozman" href="https://script.google.com/macros/s/AKfycbxIJEUw-NSdU41qkWa_0bLOaMC6sJkUIHcQDY7kHefdHvue43ifRPthSPBSFrJoHFg8/exec" target="_blank" rel="noopener"><span class="ico">🏷️</span>Rozman</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Obras sociales</h2>
+    <div class="grid">
+      <a class="card t-pami" href="https://script.google.com/macros/s/AKfycbzUO-P6VCYTYm2HUQpFC80pgUK7S01iYqx8qgHJ3xQByjxCifHYdcCuysrpxgPDRK8K5A/exec" target="_blank" rel="noopener"><span class="ico">🧓</span>Afiliados PAMI</a>
+      <a class="card t-iosfar" href="https://www.misvalidaciones.com.ar/" target="_blank" rel="noopener"><span class="ico">📋</span>IOSFA Recetas</a>
+      <a class="card t-iosfaa" href="https://validador.iosfa.gob.ar/ValidadorSUA1" target="_blank" rel="noopener"><span class="ico">🪪</span>IOSFA Afiliado</a>
+      <a class="card t-silfab" href="https://silfab.turnosdefarmacias.info" target="_blank" rel="noopener"><span class="ico">🩺</span>Silfab</a>
+      <a class="card t-meppes" href="http://sistemasl.ioma.gba.gov.ar/sistemas/meppes_farmacias/index.php" target="_blank" rel="noopener"><span class="ico">💉</span>Meppes</a>
+      <a class="card t-osde" href="https://extranet.osde.com.ar/" target="_blank" rel="noopener"><span class="ico">🏥</span>OSDE</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Gestión y herramientas</h2>
+    <div class="grid">
+      <a class="card t-gen" href="https://script.google.com/macros/s/AKfycbxlVmWygkEfgFNjsMxxn1XsRvmKaCkixNy_CS37VrizWEJFAGQK1WhAKwoTtj0Tc6gT/exec" target="_blank" rel="noopener"><span class="ico">💊</span>Genéricos</a>
+      <a class="card t-turnos" href="https://turnos.farmaciapintar.uk" target="_blank" rel="noopener"><span class="ico">📅</span>Turnos</a>
+      <a class="card t-colegio" href="https://www.colfarmaonline.org.ar" target="_blank" rel="noopener"><span class="ico">🎓</span>Colegio</a>
+      <a class="card t-mp" href="https://www.mercadopago.com.ar/collections" target="_blank" rel="noopener"><span class="ico">💳</span>Mercado Pago</a>
+      <a class="card t-mail" href="https://mail.google.com/mail/u/1/" target="_blank" rel="noopener"><span class="ico">✉️</span>Mail</a>
+      <a class="card t-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="ico">▶️</span>YouTube</a>
+    </div>
+  </section>
+
+  <p class="empty" id="empty">No hay accesos que coincidan con tu búsqueda.</p>
+</main>
+
+<div class="modal" id="modalPlataforma" onclick="cerrarModal()" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt" onclick="event.stopPropagation()">
+    <button class="close" type="button" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
+    <h3 id="mt">Plataforma Cofasa</h3>
+    <p>Elegí el servidor de pedidos</p>
+    <a class="opt ok" href="http://pedido1.cofasa.com.ar/Account/LogOn?ReturnUrl=%2f" target="_blank" rel="noopener" onclick="cerrarModal()">Pedido 1<small>Servidor principal</small></a>
+    <a class="opt no" href="http://pedido2.cofasa.com.ar/Account/LogOn?ReturnUrl=%2f" target="_blank" rel="noopener" onclick="cerrarModal()">Pedido 2<small>No usar si anda el 1</small></a>
+    <a class="opt no" href="http://servicios.cofasa.com.ar/COFASA/Home/SeleccionarCliente?Areas=COFASA" target="_blank" rel="noopener" onclick="cerrarModal()">Pedido 3<small>No usar si andan los otros dos</small></a>
+  </div>
 </div>
 
-<div class="footer-fecha">ultimo cambio 25/06/26 8:33am</div>
+<div class="footer-fecha">Último cambio 25/06/26 8:33 am</div>
 
 <script>
-// Reloj
-setInterval(()=>{
-    document.getElementById("clock").innerText = new Date().toLocaleTimeString();
-}, 1000);
+const $ = id => document.getElementById(id);
 
-// Funciones para abrir y cerrar la ventana emergente
-function abrirModal(e) {
-    e.preventDefault();
-    document.getElementById('modalPlataforma').style.display = 'flex';
+// Reloj, saludo y fecha
+function tick(){
+  const d = new Date();
+  $("clock").textContent = d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"});
+  const h = d.getHours();
+  $("saludo").textContent = h < 12 ? "Buenos días" : h < 20 ? "Buenas tardes" : "Buenas noches";
+  $("fecha").textContent = d.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
 }
+tick(); setInterval(tick, 1000);
 
-function cerrarModal(e) {
-    if(e) e.preventDefault();
-    document.getElementById('modalPlataforma').style.display = 'none';
+// Ventana emergente
+function abrirModal(){
+  const m = $("modalPlataforma");
+  m.classList.add("open"); m.setAttribute("aria-hidden","false");
+  m.querySelector(".opt").focus();
 }
+function cerrarModal(){
+  const m = $("modalPlataforma");
+  m.classList.remove("open"); m.setAttribute("aria-hidden","true");
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") cerrarModal();
+  if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
+});
 
-// Función específica para cerrar el modal al tocar un link sin bloquear que se abra la nueva pestaña
-function cerrarModalLink() {
-    document.getElementById('modalPlataforma').style.display = 'none';
-}
+// Buscador
+$("q").addEventListener("input", e => {
+  const t = e.target.value.trim().toLowerCase();
+  let total = 0;
+  document.querySelectorAll("section").forEach(s => {
+    let vis = 0;
+    s.querySelectorAll(".card").forEach(c => {
+      const ok = c.textContent.toLowerCase().includes(t);
+      c.hidden = !ok; if (ok) vis++;
+    });
+    s.hidden = vis === 0; total += vis;
+  });
+  $("empty").style.display = total ? "none" : "block";
+});
 </script>
-
 </body>
 </html>
