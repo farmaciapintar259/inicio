@@ -2,7 +2,6 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Farmacia Pintar</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--bg:#eef1f8;--card:#fff;--text:#1d1d1f;--mut:#6e6e73;--bd:#d6d9e0;--blue:#0a84ff;--green:#30d158;--red:#ff453a;--row:#f4f6fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111318;--card:#1c1f26;--text:#f2f2f4;--mut:#9a9aa3;--bd:#33373f;--row:#262a33}}
@@ -114,7 +113,7 @@ input:focus,textarea:focus{outline:none;border-color:#0a84ff;box-shadow:0 0 0 4p
   <div class="row"><button class="g" onclick="salir()">Cerrar sesión</button></div>
  </div>
 </div>
-<div id="qr" style="position:absolute;left:-9999px"></div><div id="toast"></div>
+<div id="toast"></div>
 
 <script>
 var CFG={nombre:'FARMACIA PINTAR',dir:'AV REMIGIO LOPEZ 2393 - SAN MIGUEL',tel:'44555502',wa:'1158183466',turnos:'https://turnos.farmaciapintar.uk',user:'vicente',pass:'1234',red:10};
@@ -156,24 +155,23 @@ function drawCart(){
 function fecha(){var d=new Date();return d.toLocaleDateString('es-AR')+' '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})}
 function fTel(t){return String(t).replace(/^(\d{4})(\d{4})$/,'$1-$2')}
 function fWa(t){return String(t).replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2-$3')}
-function qrSvg(){try{var b=$('qr');b.innerHTML='';var q=new QRCode(b,{text:CFG.turnos,width:128,height:128,correctLevel:QRCode.CorrectLevel.M}),m=q._oQRCode;
- if(m&&m.getModuleCount){var n=m.getModuleCount(),t=n+8,w=(t*1.125).toFixed(2)+'mm',p='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(m.isDark(r,c))p+='M'+(c+4)+' '+(r+4)+'h1v1h-1z';b.innerHTML='';
-  return '<svg class="qr" style="width:'+w+';height:'+w+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+t+' '+t+'" shape-rendering="crispEdges"><rect width="'+t+'" height="'+t+'" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>'}
- var cv=b.querySelector('canvas');return cv?'<img class="qr" style="image-rendering:pixelated" src="'+cv.toDataURL('image/png')+'">':''}catch(e){return ''}}
+function saludo(){var h=new Date().getHours();return h<12?'¡BUENOS DÍAS!':h<20?'¡BUENAS TARDES!':'¡BUENAS NOCHES!'}
+function fest(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(m===0&&n<=5)return '¡FELIZ '+d.getFullYear()+'!';if(m!==11)return '';return n<=25?'¡FELIZ NAVIDAD!':'¡PRÓSPERO AÑO NUEVO!'}
 function imprimir(){if(!cart.length)return;
- var css='@page{size:80mm auto;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}body{width:100%;padding:4mm 6mm 10mm;font:600 17px/1.25 Arial,Helvetica,sans-serif;color:#000}.c{text-align:center}.nm{font-size:26px;font-weight:900;letter-spacing:.05em}.sm{font-size:15px;font-weight:600}.ln{border-top:2px solid #000;margin:10px 0}.it{margin-bottom:10px}.it .n{font-size:18px;font-weight:800;word-break:break-word}.r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:18px}.r b{font-weight:900}.tot{border:3px solid #000;border-radius:6px;padding:7px 9px;margin:8px 0}.tot span{font-size:21px;font-weight:800}.tot b{font-size:32px}.qr{display:block;margin:6px auto 2px}';
+ var css='@page{size:80mm auto;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}body{width:100%;padding:4mm 6mm 10mm;font:600 17px/1.25 Arial,Helvetica,sans-serif;color:#000}.c{text-align:center}.nm{font-size:26px;font-weight:900;letter-spacing:.05em}.sm{font-size:15px;font-weight:600}.ln{border-top:2px solid #000;margin:10px 0}.it{margin-bottom:10px}.it .n{font-size:18px;font-weight:800;word-break:break-word}.r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:18px}.r b{font-weight:900}.tot{border:3px solid #000;border-radius:6px;padding:6px 6px 8px;margin:8px 0;text-align:center}.tot span{display:block;font-size:19px;font-weight:800;letter-spacing:.1em}.tot b{display:block;font-weight:900;line-height:1.1;white-space:nowrap}';
+ var tt=$$(total()),tsz=tt.length<=7?34:tt.length<=9?28:23;
  var h='<html><head><meta charset="utf-8"><style>'+css+'</style></head><body>'+
  '<div class="c"><div class="nm">'+esc(CFG.nombre)+'</div><div class="sm">'+esc(CFG.dir)+'</div><div class="sm">Tel: '+fTel(CFG.tel)+'</div><div class="sm">WhatsApp: '+fWa(CFG.wa)+'</div></div>'+
  '<div class="ln"></div><div class="c"><div class="sm" style="font-weight:800">TICKET NO FISCAL</div><div class="sm">'+fecha()+'</div></div><div class="ln"></div>'+
  cart.map(function(x){return '<div class="it"><div class="n">'+esc(x.n)+'</div><div class="r"><span>'+x.c+' x '+$$(x.p)+'</span><b>'+(x.f?'SIN CARGO':$$(x.c*x.p))+'</b></div></div>'}).join('')+
- '<div class="ln"></div><div class="r tot"><span>TOTAL</span><b>'+$$(total())+'</b></div><div class="ln"></div>'+
- '<div class="c"><div class="sm" style="font-weight:800">Farmacia de turno: escaneá el código</div>'+qrSvg()+'<div class="sm">'+esc(CFG.turnos.replace('https://',''))+'</div><div style="margin-top:12px;font-size:20px;font-weight:900">¡Gracias por su compra!</div></div></body></html>';
+ '<div class="ln"></div><div class="tot"><span>TOTAL</span><b style="font-size:'+tsz+'px">'+tt+'</b></div><div class="ln"></div>'+
+ '<div class="c"><div class="sm" style="font-weight:800">Farmacia de turno</div><div class="sm">'+esc(CFG.turnos.replace('https://',''))+'</div><div style="margin-top:12px;font-size:20px;font-weight:900">GRACIAS POR SU COMPRA</div><div style="margin-top:4px;font-size:19px;font-weight:800">'+saludo()+'</div>'+(fest()?'<div style="margin-top:6px;font-size:22px;font-weight:900">'+fest()+'</div>':'')+'</div></body></html>';
  var o=document.getElementById('pf');if(o)o.remove();var f=document.createElement('iframe');f.id='pf';f.style.cssText='position:fixed;left:-9999px;top:0;width:80mm;height:100px;border:0';document.body.appendChild(f);
  var d=f.contentWindow.document;d.open();d.write(h);d.close();setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert('No se pudo imprimir: '+e.message)}},500);
  vaciar();$('q').focus()}
 function whats(){if(!cart.length)return;var t='*'+CFG.nombre+'*\n'+CFG.dir+'\nTEL: '+CFG.tel+'\n\n*TICKET NO FISCAL*\n'+fecha()+'\n--------------------------\n';
  cart.forEach(function(x){t+='▪ '+x.c+'x '+x.n+' - '+(x.f?'*SIN CARGO*':$$(x.c*x.p))+'\n'});
- t+='--------------------------\n*TOTAL: '+$$(total())+'*\n\nTurnos: '+CFG.turnos+'\nGracias por su compra';
+ t+='--------------------------\n*TOTAL: '+$$(total())+'*\n\nTurnos: '+CFG.turnos+'\nGRACIAS POR SU COMPRA\n'+saludo()+(fest()?'\n'+fest():'');
  var n=$('wn').value.replace(/[^0-9]/g,'');if(n&&n.indexOf('549')!==0)n='549'+n;
  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t),'_blank');$('wn').value='';vaciar()}
 
