@@ -72,15 +72,19 @@ input:focus,textarea:focus{outline:none;border-color:#0a84ff;box-shadow:0 0 0 4p
 .lay.sin #cartbox{opacity:0;visibility:hidden;padding-left:0;padding-right:0;border-width:0}
 @media(max-width:900px){.lay.sin{grid-template-columns:1fr}.lay.sin #cartbox{display:none}}
 @media(prefers-reduced-motion:reduce){.lay,#cartbox{transition:none}}
+
+.rx{color:#ff3b30;font-weight:800;animation:rxb 1.6s ease-in-out infinite}
+@keyframes rxb{50%{opacity:.4}}
+.rxin{color:#ff3b30!important;font-weight:700}
+@media(prefers-reduced-motion:reduce){.rx{animation:none}}
 </style></head><body>
-<div class="aur"><i></i><i></i><i></i></div><header><b>✚ FARMACIA PINTAR</b>
+<div class="aur"><i></i><i></i><i></i></div><header><b onclick="ir('venta');scrollTo(0,0)" onkeydown="if(event.key==='Enter')ir('venta')" role="link" tabindex="0" style="cursor:pointer" title="Ir a la pantalla principal">✚ FARMACIA PINTAR</b>
 <button class="tab on" id="t-venta" onclick="tabCalc()">🧮 Calculadora<span id="cc"></span></button>
 <button class="tab g" id="t-admin" onclick="ir('admin')">🔒 Admin</button><button class="g" onclick="tema()" title="Claro / oscuro">🌓</button></header>
 
 <div id="venta" class="lay">
  <div><input id="q" placeholder="🔍 Buscar producto…" autocomplete="off">
- <div id="ban"><span>Hay pocos productos de ejemplo. Cargá tu lista completa pegándola en Admin → Importar.</span><button onclick="ir('admin')">Cargar lista</button></div>
- <div class="box" style="margin-top:10px;padding:4px" id="lista"></div></div>
+  <div class="box" style="margin-top:10px;padding:4px" id="lista"></div></div>
  <div class="box" id="cartbox"><b>🧮 CALCULADORA</b> <button class="g" style="float:right;padding:6px 12px;margin-left:6px" onclick="calc(false)" title="Cerrar">✕</button><button class="g" style="float:right;padding:6px 12px" onclick="vaciar()">Vaciar</button>
   <div id="cart" style="margin-top:10px"></div>
   <details><summary class="mut">➕ Producto que no está en la lista</summary>
@@ -97,6 +101,7 @@ input:focus,textarea:focus{outline:none;border-color:#0a84ff;box-shadow:0 0 0 4p
   <input id="u" placeholder="Usuario" autocomplete="off"><div class="row"><input id="pw" type="password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')entrar()"></div>
   <div class="row"><button onclick="entrar()">Entrar</button></div><div id="le" class="mut" style="color:var(--red)"></div></div>
  <div id="panel" style="display:none">
+  <div class="row" style="margin:0 0 12px"><button class="r" onclick="salir()">🔒 Cerrar sesión</button></div>
   <div class="box"><b>📈 Aumento de precios</b>
    <div class="row"><input id="pct" type="number" step="0.1" placeholder="% de aumento sobre el costo (ej: 10)">
    <select id="alc"><option value="f">Solo los que coinciden con la búsqueda de abajo</option><option value="t">TODOS los productos</option></select>
@@ -105,13 +110,8 @@ input:focus,textarea:focus{outline:none;border-color:#0a84ff;box-shadow:0 0 0 4p
   <div class="box" style="margin-top:12px"><b>➕ Nuevo producto</b>
    <div class="row"><input id="an" placeholder="Nombre" style="flex:3"><input id="ap" type="number" step="any" placeholder="Costo $"><input id="aa" type="number" step="0.1" placeholder="% aumento"><button onclick="alta()">Agregar</button></div></div>
   <div class="box" style="margin-top:12px"><b>✏️ Editar productos</b>
-   <input id="aq" placeholder="Buscar para editar…" style="margin:8px 0"><div id="ed"></div></div>
-  <div class="box" style="margin-top:12px"><b>📋 Importar / exportar</b>
-   <p class="mut">Pegá filas copiadas de la planilla (Excel/Sheets): el nombre en la primera columna y el precio en la última con número. Si la planilla tiene las columnas MODIFICAR ACA y % AUMENTO, las lee solas (costo y % de cada producto). <b>[Versión 3]</b></p>
-   <textarea id="ta" rows="6" placeholder="PRODUCTO&#9;...&#9;PRECIO"></textarea>
-   <div class="row"><button onclick="importar(false)">Agregar / actualizar</button><button class="r" onclick="importar(true)">Reemplazar todo</button><button class="g" onclick="exportar()">Copiar productos.json</button><button class="g" onclick="bajar()">Descargar productos.json</button></div></div>
-  <div class="row"><button class="g" onclick="salir()">Cerrar sesión</button></div>
- </div>
+   <div class="row" style="margin:8px 0"><input id="aq" placeholder="Buscar para editar…" style="flex:3"><button onclick="imprimirLista()">🖨️ Imprimir lista</button></div><div id="ed"></div></div>
+   </div>
 </div>
 <div id="toast"></div>
 
@@ -122,12 +122,13 @@ var SEED=[["AC. FOLICO 1 x10",2400],["AC. FOLICO 5 x10",3570],["ACENOCUMAROL 4MG
 var db=[],cart=[],prev=null,admin=false,vis=[];
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var RXG=/\(\s*(?:Ú|U)NICAMENTE\s+CON\s+RECETA\s*\)|(?:Ú|U)NICAMENTE\s+CON\s+RECETA/gi,RXT=/(?:Ú|U)NICAMENTE\s+CON\s+RECETA/i;
+function fmtN(n){return esc(n).replace(RXG,function(m){return '<span class="rx">'+m+'</span>'})}
 function $$(n){return '$'+(Number(n)||0).toLocaleString('es-AR')}
 function toast(m){var t=$('toast');t.textContent=m;t.className='s';clearTimeout(toast.t);toast.t=setTimeout(function(){t.className=''},1600)}
 function pr(p){var R=CFG.red||10;return Math.max(0,Math.round(p.c*(1+(p.a||0)/100)/R)*R)}
 function norm(l){return l.map(function(x){return{n:String(x.n),c:Number(x.c!=null?x.c:x.p)||0,a:Number(x.a)||0}})}
 function upd(i,k,v){db[i][k?'a':'c']=parseFloat(v)||0;saveDb();lista();$('pp'+i).textContent=$$(pr(db[i]))}
-function remoto(){fetch('productos.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var v=String(j.v||''),l=j.productos||j,cur='';if(!Array.isArray(l)||!l.length)return;try{cur=localStorage.getItem('fp_jv')||''}catch(e){}if(v&&v===cur)return;db=norm(l);saveDb();try{localStorage.setItem('fp_jv',v)}catch(e){}lista();if(admin)editar();toast('Precios actualizados')}).catch(function(){})}
 function load(){try{db=JSON.parse(localStorage.getItem('fp_db')||'null')}catch(e){db=null}
  var sv='';try{sv=localStorage.getItem('fp_sv')||''}catch(e){}
  if(sv!==SEEDV||!Array.isArray(db)||!db.length){db=SEED.map(function(x){return{n:x[0],c:x[1],a:0}});try{localStorage.setItem('fp_sv',SEEDV)}catch(e){}}db=norm(db);saveDb();
@@ -138,8 +139,8 @@ function ir(v){['venta','admin'].forEach(function(x){$(x).style.display=x===v?(x
 
 /* VENTAS */
 function terms(s){return s.toUpperCase().trim().split(/\s+/).filter(Boolean)}
-function lista(){$('ban').style.display=db.length<=25?'flex':'none';var w=terms($('q').value);vis=db.filter(function(p){return w.every(function(t){return p.n.toUpperCase().indexOf(t)>-1})});
- var l=vis.slice(0,80);$('lista').innerHTML=l.length?l.map(function(p,i){return '<div class="prod" onclick="add('+i+')"><div class="n">'+esc(p.n)+'</div><div class="p">'+$$(pr(p))+'</div><button>+</button></div>'}).join('')+(vis.length>80?'<div class="empty">Hay '+vis.length+' resultados, escribí más letras.</div>':''):'<div class="empty">No se encontró. Podés agregarlo a mano en el carrito.</div>'}
+function lista(){var w=terms($('q').value);vis=db.filter(function(p){return w.every(function(t){return p.n.toUpperCase().indexOf(t)>-1})});
+ var l=vis.slice(0,80);$('lista').innerHTML=l.length?l.map(function(p,i){return '<div class="prod" onclick="add('+i+')"><div class="n">'+fmtN(p.n)+'</div><div class="p">'+$$(pr(p))+'</div><button>+</button></div>'}).join('')+(vis.length>80?'<div class="empty">Hay '+vis.length+' resultados, escribí más letras.</div>':''):'<div class="empty">No se encontró. Podés agregarlo a mano en el carrito.</div>'}
 $('q').addEventListener('input',lista);
 $('q').addEventListener('keydown',function(e){if(e.key==='Enter'&&vis.length){add(0);$('q').value='';lista()}});
 function add(i){var p=vis[i];if(!p)return;var q=pr(p),x=cart.filter(function(c){return c.n===p.n&&c.p===q})[0];if(x)x.c++;else cart.push({n:p.n,c:1,p:q,f:false});drawCart();toast('✔ '+p.n)}
@@ -150,7 +151,7 @@ function free(i){cart[i].f=!cart[i].f;drawCart()}
 function vaciar(){cart=[];drawCart()}
 function total(){return cart.reduce(function(a,x){return a+(x.f?0:x.c*x.p)},0)}
 function drawCart(){
- $('cart').innerHTML=cart.length?cart.map(function(x,i){return '<div class="it"><div class="t"><span>'+esc(x.n)+'</span><span>'+(x.f?'SIN CARGO':$$(x.c*x.p))+'</span></div><div class="m"><button class="g" onclick="qty('+i+',-1)">−</button><b>'+x.c+'</b><button class="g" onclick="qty('+i+',1)">+</button>$<input type="number" value="'+x.p+'" onchange="setP('+i+',this.value)"><button class="g" onclick="free('+i+')">'+(x.f?'Cobrar':'Sin cargo')+'</button><button class="r" onclick="qty('+i+',-999)">✖</button></div></div>'}).join(''):'<div class="empty">Carrito vacío.</div>';
+ $('cart').innerHTML=cart.length?cart.map(function(x,i){return '<div class="it"><div class="t"><span>'+fmtN(x.n)+'</span><span>'+(x.f?'SIN CARGO':$$(x.c*x.p))+'</span></div><div class="m"><button class="g" onclick="qty('+i+',-1)">−</button><b>'+x.c+'</b><button class="g" onclick="qty('+i+',1)">+</button>$<input type="number" value="'+x.p+'" onchange="setP('+i+',this.value)"><button class="g" onclick="free('+i+')">'+(x.f?'Cobrar':'Sin cargo')+'</button><button class="r" onclick="qty('+i+',-999)">✖</button></div></div>'}).join(''):'<div class="empty">Carrito vacío.</div>';
  $('tot').textContent=$$(total());$('cc').textContent=cart.length?' · '+$$(total())+' ('+cart.reduce(function(a,x){return a+x.c},0)+')':'';$('bp').disabled=$('bw').disabled=!cart.length;saveCart()}
 function fecha(){var d=new Date();return d.toLocaleDateString('es-AR')+' '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})}
 function fTel(t){return String(t).replace(/^(\d{4})(\d{4})$/,'$1-$2')}
@@ -177,10 +178,10 @@ function whats(){if(!cart.length)return;var t='*'+CFG.nombre+'*\n'+CFG.dir+'\nTE
 
 /* ADMIN */
 function entrar(){if($('u').value.trim().toLowerCase()===CFG.user&&$('pw').value===CFG.pass){admin=true;$('pw').value='';$('le').textContent='';renderAdmin()}else $('le').textContent='Usuario o contraseña incorrectos.'}
-function salir(){admin=false;renderAdmin()}
+function salir(){admin=false;renderAdmin();ir('venta');scrollTo(0,0)}
 function renderAdmin(){$('login').style.display=admin?'none':'block';$('panel').style.display=admin?'block':'none';if(admin)editar()}
 function idx(){var w=terms($('aq').value),r=[];db.forEach(function(p,i){if(w.every(function(t){return p.n.toUpperCase().indexOf(t)>-1}))r.push(i)});return r}
-function editar(){var r=idx();$('ed').innerHTML=(r.length?'<div class="ar mut"><span>Producto</span><span>Costo $</span><span>% aum.</span><span>Precio final</span><span></span></div>':'')+r.slice(0,60).map(function(i){var p=db[i];return '<div class="ar"><input value="'+esc(p.n)+'" onchange="db['+i+'].n=this.value.toUpperCase();saveDb();lista()"><input type="number" step="any" value="'+p.c+'" onchange="upd('+i+',0,this.value)"><input type="number" step="0.1" value="'+p.a+'" onchange="upd('+i+',1,this.value)"><b id="pp'+i+'">'+$$(pr(p))+'</b><button class="r" onclick="borrar('+i+')">✖</button></div>'}).join('')+(r.length>60?'<div class="mut">Mostrando 60 de '+r.length+'. Afiná la búsqueda.</div>':r.length?'':'<div class="empty">Sin resultados.</div>')}
+function editar(){var r=idx();$('ed').innerHTML=(r.length?'<div class="mut" style="margin:4px 0">'+r.length+' productos</div>':'')+(r.length?'<div class="ar mut"><span>Producto</span><span>Costo $</span><span>% aum.</span><span>Precio final</span><span></span></div>':'')+r.map(function(i){var p=db[i];return '<div class="ar"><input'+(RXT.test(p.n)?' class="rxin"':'')+' value="'+esc(p.n)+'" onchange="db['+i+'].n=this.value.toUpperCase();saveDb();lista()"><input type="number" step="any" value="'+p.c+'" onchange="upd('+i+',0,this.value)"><input type="number" step="0.1" value="'+p.a+'" onchange="upd('+i+',1,this.value)"><b id="pp'+i+'">'+$$(pr(p))+'</b><button class="r" onclick="borrar('+i+')">✖</button></div>'}).join('')+(r.length?'':'<div class="empty">Sin resultados.</div>')}
 $('aq').addEventListener('input',editar);
 function borrar(i){db.splice(i,1);saveDb();editar();lista()}
 function alta(){var n=$('an').value.trim().toUpperCase(),p=parseFloat($('ap').value);if(!n||isNaN(p)){toast('Completá nombre y costo');return}db.unshift({n:n,c:p,a:parseFloat($('aa').value)||0});saveDb();$('an').value='';$('ap').value='';$('aa').value='';editar();lista();toast('✔ Agregado')}
@@ -190,24 +191,15 @@ function aumento(){var v=parseFloat($('pct').value);if(isNaN(v)){toast('Ingresá
  ids.forEach(function(i){db[i].a=v});
  saveDb();editar();lista();toast('Aumento aplicado a '+ids.length+' productos')}
 function deshacer(){if(!prev){toast('No hay nada para deshacer');return}db=prev;prev=null;saveDb();editar();lista();toast('Aumento deshecho')}
-function num(s){s=String(s||'').trim().replace(/[$\s]/g,'');if(!s)return NaN;s=/^\d+\.\d{1,2}$/.test(s)?s:s.replace(/\./g,'').replace(',','.');return +s}
-function importar(rep){var tx=$('ta').value.trim();if(tx.charAt(0)==='{'){try{db=norm(JSON.parse(tx).productos);saveDb();$('ta').value='';editar();lista();toast('✔ Lista restaurada')}catch(e){toast('JSON inválido')}return}
- var ci=-1,ai=-1,pi=-1,L=tx.split(/\r?\n/),out=[];
- L.forEach(function(l){var f=l.split(/\t|;/);var n=(f[0]||'').trim().toUpperCase();var h=-1,m=-1;f.forEach(function(x,k){x=x.trim();if(/^MODIFICAR/i.test(x))h=k;else if(/^PRECIO$/i.test(x)&&m<0)m=k});if(h<0)h=m;if(h>0){ci=h;pi=m;ai=-1;f.forEach(function(x,k){if(/%/.test(x))ai=k});return}if(!n)return;if(ci>0){var v=num(f[ci]);if(isNaN(v))for(var k=ci-1;k>0;k--){var z=num(f[k]);if(!isNaN(z)){v=z;break}}if(v>0)out.push({n:n,c:Math.round(v),a:ai>0?(num(f[ai])||0):null});return}var p=null;
-  for(var k=f.length-1;k>0;k--){var s=f[k].trim().replace(/[$\s]/g,'');if(!s)continue;s=/^\d+\.\d{1,2}$/.test(s)?s:s.replace(/\./g,'').replace(',','.');if(isNaN(s))continue;if(+s>0)p=Math.round(+s);break}
-  if(p!==null)out.push({n:n,c:p,a:0})});
- if(!out.length){toast('No encontré productos con precio');return}
- if(rep){if(!confirm('¿Reemplazar toda la lista por '+out.length+' productos?'))return;db=norm(out)}
- else out.forEach(function(o){var e=db.filter(function(x){return x.n===o.n})[0];if(e){e.c=o.c;if(o.a!=null)e.a=o.a}else db.push({n:o.n,c:o.c,a:o.a||0})});
- saveDb();$('ta').value='';editar();lista();toast('✔ '+out.length+' productos importados')}
-function exportar(){var j=JSON.stringify({v:Date.now(),productos:db});$('ta').value=j;$('ta').select();try{document.execCommand('copy');toast('Copiado: pegalo en productos.json de GitHub')}catch(e){toast('Copialo desde el cuadro')}}
-function bajar(){var j=JSON.stringify({v:Date.now(),productos:db}),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='productos.json';document.body.appendChild(a);a.click();a.remove()}
-
+function printFrame(h,w){var o=document.getElementById('pf');if(o)o.remove();var f=document.createElement('iframe');f.id='pf';f.style.cssText='position:fixed;left:-9999px;top:0;width:'+w+';height:100px;border:0';document.body.appendChild(f);var d=f.contentWindow.document;d.open();d.write(h);d.close();setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert('No se pudo imprimir: '+e.message)}},500)}
+function imprimirLista(){var r=idx();if(!r.length){toast('No hay productos para imprimir');return}
+ var css='@page{size:A4;margin:12mm}body{font:12px Arial,sans-serif;color:#000}h1{font-size:18px;margin:0 0 2px}p{margin:0 0 10px;color:#444}table{width:100%;border-collapse:collapse}td{padding:4px 6px;border-bottom:1px solid #bbb}td+td{text-align:right;font-weight:700;white-space:nowrap}tr{page-break-inside:avoid}.rx{color:#d00;font-weight:700}';
+ printFrame('<html><head><meta charset="utf-8"><style>'+css+'</style></head><body><h1>'+esc(CFG.nombre)+' - Lista de precios</h1><p>'+fecha()+' - '+r.length+' productos</p><table>'+r.map(function(i){var p=db[i];return '<tr><td>'+fmtN(p.n)+'</td><td>'+$$(pr(p))+'</td></tr>'}).join('')+'</table></body></html>','210mm')}
 function cartAbierto(){return !document.querySelector('.lay').classList.contains('sin')}
 function calc(a){document.querySelector('.lay').classList.toggle('sin',!a);try{localStorage.setItem('fp_co',a?'1':'0')}catch(e){}if(a&&innerWidth<=900)setTimeout(function(){$('cartbox').scrollIntoView({behavior:'smooth',block:'start'})},50)}
 function tabCalc(){if($('venta').style.display==='grid')calc(!cartAbierto());else ir('venta')}
 function periodo(){var n=new Date(),h=n.getHours(),dia=h>=8&&h<18,z=new Date(n.getTime()-8*36e5);return{dark:!dia,k:z.getFullYear()+'-'+z.getMonth()+'-'+z.getDate()+(dia?'D':'N')}}
 function temaAuto(){var p=periodo(),m=null;try{m=JSON.parse(localStorage.getItem('fp_tm')||'null')}catch(e){}var osc=(m&&m.k===p.k)?m.d:p.dark;document.documentElement.dataset.theme=osc?'dark':'light'}
 function tema(){var osc=document.documentElement.dataset.theme!=='dark';try{localStorage.setItem('fp_tm',JSON.stringify({k:periodo().k,d:osc}))}catch(e){}temaAuto()}
-temaAuto();setInterval(temaAuto,30000);load();lista();drawCart();ir('venta');try{if(localStorage.getItem('fp_co')==='0')calc(false)}catch(e){}remoto();setInterval(function(){if(!admin)location.reload()},1800000);
+temaAuto();setInterval(temaAuto,30000);load();lista();drawCart();ir('venta');try{if(localStorage.getItem('fp_co')==='0')calc(false)}catch(e){}setInterval(function(){if(!admin)location.reload()},1800000);
 </script></body></html>
