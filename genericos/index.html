@@ -66,16 +66,23 @@ input:focus,textarea:focus{outline:none;border-color:#0a84ff;box-shadow:0 0 0 4p
 .ar{grid-template-columns:1fr 96px 72px 90px 44px;align-items:center}
 @media(max-width:700px){.ar{grid-template-columns:1fr 1fr}}
 #toast{background:rgba(30,30,34,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+
+.lay{transition:grid-template-columns .35s cubic-bezier(.2,.8,.2,1),column-gap .35s}
+#cartbox{min-width:0;overflow:hidden;transition:opacity .25s,visibility .35s,padding .35s}
+.lay.sin{grid-template-columns:minmax(0,1fr) 0px;column-gap:0}
+.lay.sin #cartbox{opacity:0;visibility:hidden;padding-left:0;padding-right:0;border-width:0}
+@media(max-width:900px){.lay.sin{grid-template-columns:1fr}.lay.sin #cartbox{display:none}}
+@media(prefers-reduced-motion:reduce){.lay,#cartbox{transition:none}}
 </style></head><body>
 <div class="aur"><i></i><i></i><i></i></div><header><b>✚ FARMACIA PINTAR</b>
-<button class="tab on" id="t-venta" onclick="ir('venta')">🔎 Ventas</button>
+<button class="tab on" id="t-venta" onclick="tabCalc()">🧮 Calculadora<span id="cc"></span></button>
 <button class="tab g" id="t-admin" onclick="ir('admin')">🔒 Admin</button><button class="g" onclick="tema()" title="Claro / oscuro">🌓</button></header>
 
 <div id="venta" class="lay">
  <div><input id="q" placeholder="🔍 Buscar producto…" autocomplete="off">
  <div id="ban"><span>Hay pocos productos de ejemplo. Cargá tu lista completa pegándola en Admin → Importar.</span><button onclick="ir('admin')">Cargar lista</button></div>
  <div class="box" style="margin-top:10px;padding:4px" id="lista"></div></div>
- <div class="box"><b>🛒 CARRITO</b> <button class="g" style="float:right;padding:6px 12px" onclick="vaciar()">Vaciar</button>
+ <div class="box" id="cartbox"><b>🧮 CALCULADORA</b> <button class="g" style="float:right;padding:6px 12px;margin-left:6px" onclick="calc(false)" title="Cerrar">✕</button><button class="g" style="float:right;padding:6px 12px" onclick="vaciar()">Vaciar</button>
   <div id="cart" style="margin-top:10px"></div>
   <details><summary class="mut">➕ Producto que no está en la lista</summary>
    <div class="row"><input id="mn" placeholder="Nombre" style="flex:2 1 100%"><input id="mp" type="number" placeholder="Precio"><button onclick="manual()">Añadir</button></div></details>
@@ -145,16 +152,25 @@ function vaciar(){cart=[];drawCart()}
 function total(){return cart.reduce(function(a,x){return a+(x.f?0:x.c*x.p)},0)}
 function drawCart(){
  $('cart').innerHTML=cart.length?cart.map(function(x,i){return '<div class="it"><div class="t"><span>'+esc(x.n)+'</span><span>'+(x.f?'SIN CARGO':$$(x.c*x.p))+'</span></div><div class="m"><button class="g" onclick="qty('+i+',-1)">−</button><b>'+x.c+'</b><button class="g" onclick="qty('+i+',1)">+</button>$<input type="number" value="'+x.p+'" onchange="setP('+i+',this.value)"><button class="g" onclick="free('+i+')">'+(x.f?'Cobrar':'Sin cargo')+'</button><button class="r" onclick="qty('+i+',-999)">✖</button></div></div>'}).join(''):'<div class="empty">Carrito vacío.</div>';
- $('tot').textContent=$$(total());$('bp').disabled=$('bw').disabled=!cart.length;saveCart()}
-function fecha(){var d=new Date();return d.toLocaleDateString('es-AR')+' '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}
+ $('tot').textContent=$$(total());$('cc').textContent=cart.length?' · '+$$(total())+' ('+cart.reduce(function(a,x){return a+x.c},0)+')':'';$('bp').disabled=$('bw').disabled=!cart.length;saveCart()}
+function fecha(){var d=new Date();return d.toLocaleDateString('es-AR')+' '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})}
+function fTel(t){return String(t).replace(/^(\d{4})(\d{4})$/,'$1-$2')}
+function fWa(t){return String(t).replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2-$3')}
+function qrSvg(){try{var b=$('qr');b.innerHTML='';var q=new QRCode(b,{text:CFG.turnos,width:128,height:128,correctLevel:QRCode.CorrectLevel.M}),m=q._oQRCode;
+ if(m&&m.getModuleCount){var n=m.getModuleCount(),t=n+8,w=(t*1.125).toFixed(2)+'mm',p='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(m.isDark(r,c))p+='M'+(c+4)+' '+(r+4)+'h1v1h-1z';b.innerHTML='';
+  return '<svg class="qr" style="width:'+w+';height:'+w+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+t+' '+t+'" shape-rendering="crispEdges"><rect width="'+t+'" height="'+t+'" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>'}
+ var cv=b.querySelector('canvas');return cv?'<img class="qr" style="image-rendering:pixelated" src="'+cv.toDataURL('image/png')+'">':''}catch(e){return ''}}
 function imprimir(){if(!cart.length)return;
- var h='<html><head><meta charset="utf-8"><style>@page{size:80mm auto;margin:0}body{width:72mm;margin:0 auto;padding:8px 0;font:12px "Courier New",monospace;text-transform:uppercase}.c{text-align:center}.r{display:flex;justify-content:space-between}.i{border-bottom:1px dotted #999;margin-bottom:6px;padding-bottom:4px}.t{font-size:19px;font-weight:bold}img{width:90px;height:90px;display:block;margin:4px auto}</style></head><body><div class="c"><b style="font-size:19px">'+CFG.nombre+'</b><br>'+CFG.dir+'<br>TEL: '+CFG.tel+' - WHATSAPP: '+CFG.wa+'<br><b>TICKET NO FISCAL</b></div><hr>'+fecha()+'<hr>'+
- cart.map(function(x){return '<div class="i"><b>'+esc(x.n)+'</b><div class="r"><span>'+x.c+' x '+$$(x.p)+'</span><b>'+(x.f?'SIN CARGO':$$(x.c*x.p))+'</b></div></div>'}).join('')+
- '<hr><div class="r t"><span>TOTAL</span><span>'+$$(total())+'</span></div><hr><div class="c"><b>TURNOS</b>'+qrImg()+'<div style="text-transform:lowercase">'+CFG.turnos.replace('https://','')+'</div><br><b>GRACIAS POR SU COMPRA</b></div></body></html>';
- var o=document.getElementById('pf');if(o)o.remove();var f=document.createElement('iframe');f.id='pf';f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);
+ var css='@page{size:80mm auto;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}body{width:100%;padding:4mm 6mm 10mm;font:600 17px/1.25 Arial,Helvetica,sans-serif;color:#000}.c{text-align:center}.nm{font-size:26px;font-weight:900;letter-spacing:.05em}.sm{font-size:15px;font-weight:600}.ln{border-top:2px solid #000;margin:10px 0}.it{margin-bottom:10px}.it .n{font-size:18px;font-weight:800;word-break:break-word}.r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:18px}.r b{font-weight:900}.tot{border:3px solid #000;border-radius:6px;padding:7px 9px;margin:8px 0}.tot span{font-size:21px;font-weight:800}.tot b{font-size:32px}.qr{display:block;margin:6px auto 2px}';
+ var h='<html><head><meta charset="utf-8"><style>'+css+'</style></head><body>'+
+ '<div class="c"><div class="nm">'+esc(CFG.nombre)+'</div><div class="sm">'+esc(CFG.dir)+'</div><div class="sm">Tel: '+fTel(CFG.tel)+'</div><div class="sm">WhatsApp: '+fWa(CFG.wa)+'</div></div>'+
+ '<div class="ln"></div><div class="c"><div class="sm" style="font-weight:800">TICKET NO FISCAL</div><div class="sm">'+fecha()+'</div></div><div class="ln"></div>'+
+ cart.map(function(x){return '<div class="it"><div class="n">'+esc(x.n)+'</div><div class="r"><span>'+x.c+' x '+$$(x.p)+'</span><b>'+(x.f?'SIN CARGO':$$(x.c*x.p))+'</b></div></div>'}).join('')+
+ '<div class="ln"></div><div class="r tot"><span>TOTAL</span><b>'+$$(total())+'</b></div><div class="ln"></div>'+
+ '<div class="c"><div class="sm" style="font-weight:800">Farmacia de turno: escaneá el código</div>'+qrSvg()+'<div class="sm">'+esc(CFG.turnos.replace('https://',''))+'</div><div style="margin-top:12px;font-size:20px;font-weight:900">¡Gracias por su compra!</div></div></body></html>';
+ var o=document.getElementById('pf');if(o)o.remove();var f=document.createElement('iframe');f.id='pf';f.style.cssText='position:fixed;left:-9999px;top:0;width:80mm;height:100px;border:0';document.body.appendChild(f);
  var d=f.contentWindow.document;d.open();d.write(h);d.close();setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert('No se pudo imprimir: '+e.message)}},500);
  vaciar();$('q').focus()}
-function qrImg(){try{var b=$('qr');b.innerHTML='';new QRCode(b,{text:CFG.turnos,width:140,height:140});var c=b.querySelector('canvas'),m=b.querySelector('img');var s=c?c.toDataURL('image/png'):(m?m.src:'');return s?'<img src="'+s+'">':''}catch(e){return ''}}
 function whats(){if(!cart.length)return;var t='*'+CFG.nombre+'*\n'+CFG.dir+'\nTEL: '+CFG.tel+'\n\n*TICKET NO FISCAL*\n'+fecha()+'\n--------------------------\n';
  cart.forEach(function(x){t+='▪ '+x.c+'x '+x.n+' - '+(x.f?'*SIN CARGO*':$$(x.c*x.p))+'\n'});
  t+='--------------------------\n*TOTAL: '+$$(total())+'*\n\nTurnos: '+CFG.turnos+'\nGracias por su compra';
@@ -189,6 +205,11 @@ function importar(rep){var tx=$('ta').value.trim();if(tx.charAt(0)==='{'){try{db
 function exportar(){var j=JSON.stringify({v:Date.now(),productos:db});$('ta').value=j;$('ta').select();try{document.execCommand('copy');toast('Copiado: pegalo en productos.json de GitHub')}catch(e){toast('Copialo desde el cuadro')}}
 function bajar(){var j=JSON.stringify({v:Date.now(),productos:db}),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='productos.json';document.body.appendChild(a);a.click();a.remove()}
 
-function tema(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'}
-load();lista();drawCart();ir('venta');remoto();setInterval(function(){if(!admin)location.reload()},1800000);
+function cartAbierto(){return !document.querySelector('.lay').classList.contains('sin')}
+function calc(a){document.querySelector('.lay').classList.toggle('sin',!a);try{localStorage.setItem('fp_co',a?'1':'0')}catch(e){}if(a&&innerWidth<=900)setTimeout(function(){$('cartbox').scrollIntoView({behavior:'smooth',block:'start'})},50)}
+function tabCalc(){if($('venta').style.display==='grid')calc(!cartAbierto());else ir('venta')}
+function periodo(){var n=new Date(),h=n.getHours(),dia=h>=8&&h<18,z=new Date(n.getTime()-8*36e5);return{dark:!dia,k:z.getFullYear()+'-'+z.getMonth()+'-'+z.getDate()+(dia?'D':'N')}}
+function temaAuto(){var p=periodo(),m=null;try{m=JSON.parse(localStorage.getItem('fp_tm')||'null')}catch(e){}var osc=(m&&m.k===p.k)?m.d:p.dark;document.documentElement.dataset.theme=osc?'dark':'light'}
+function tema(){var osc=document.documentElement.dataset.theme!=='dark';try{localStorage.setItem('fp_tm',JSON.stringify({k:periodo().k,d:osc}))}catch(e){}temaAuto()}
+temaAuto();setInterval(temaAuto,30000);load();lista();drawCart();ir('venta');try{if(localStorage.getItem('fp_co')==='0')calc(false)}catch(e){}remoto();setInterval(function(){if(!admin)location.reload()},1800000);
 </script></body></html>
