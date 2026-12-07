@@ -77,6 +77,12 @@ input:focus,textarea:focus{outline:none;border-color:#0a84ff;box-shadow:0 0 0 4p
 @keyframes rxb{50%{opacity:.4}}
 .rxin{color:#ff3b30!important;font-weight:700}
 @media(prefers-reduced-motion:reduce){.rx{animation:none}}
+
+.chd{display:flow-root}
+#cartbox{display:flex;flex-direction:column;position:sticky;top:76px;max-height:calc(100vh - 92px)}
+#cartbox>*{flex:none}
+#cartbox #cart{flex:1 1 auto;min-height:70px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+@media(max-width:900px){#cartbox{position:static;max-height:none}#cartbox #cart{max-height:45vh}}
 </style></head><body>
 <div class="aur"><i></i><i></i><i></i></div><header><b onclick="ir('venta');scrollTo(0,0)" onkeydown="if(event.key==='Enter')ir('venta')" role="link" tabindex="0" style="cursor:pointer" title="Ir a la pantalla principal">✚ FARMACIA PINTAR</b>
 <button class="tab on" id="t-venta" onclick="tabCalc()">🧮 Calculadora<span id="cc"></span></button>
@@ -85,7 +91,7 @@ input:focus,textarea:focus{outline:none;border-color:#0a84ff;box-shadow:0 0 0 4p
 <div id="venta" class="lay">
  <div><input id="q" placeholder="🔍 Buscar producto…" autocomplete="off">
   <div class="box" style="margin-top:10px;padding:4px" id="lista"></div></div>
- <div class="box" id="cartbox"><b>🧮 CALCULADORA</b> <button class="g" style="float:right;padding:6px 12px;margin-left:6px" onclick="calc(false)" title="Cerrar">✕</button><button class="g" style="float:right;padding:6px 12px" onclick="vaciar()">Vaciar</button>
+ <div class="box" id="cartbox"><div class="chd"><b>🧮 CALCULADORA</b> <button class="g" style="float:right;padding:6px 12px;margin-left:6px" onclick="calc(false)" title="Cerrar">✕</button><button class="g" style="float:right;padding:6px 12px" onclick="vaciar()">Vaciar</button></div>
   <div id="cart" style="margin-top:10px"></div>
   <details><summary class="mut">➕ Producto que no está en la lista</summary>
    <div class="row"><input id="mn" placeholder="Nombre" style="flex:2 1 100%"><input id="mp" type="number" placeholder="Precio"><button onclick="manual()">Añadir</button></div></details>
@@ -150,23 +156,24 @@ function setP(i,v){cart[i].p=parseInt(v)||0;drawCart()}
 function free(i){cart[i].f=!cart[i].f;drawCart()}
 function vaciar(){cart=[];drawCart()}
 function total(){return cart.reduce(function(a,x){return a+(x.f?0:x.c*x.p)},0)}
+var cartN=0;
 function drawCart(){
  $('cart').innerHTML=cart.length?cart.map(function(x,i){return '<div class="it"><div class="t"><span>'+fmtN(x.n)+'</span><span>'+(x.f?'SIN CARGO':$$(x.c*x.p))+'</span></div><div class="m"><button class="g" onclick="qty('+i+',-1)">−</button><b>'+x.c+'</b><button class="g" onclick="qty('+i+',1)">+</button>$<input type="number" value="'+x.p+'" onchange="setP('+i+',this.value)"><button class="g" onclick="free('+i+')">'+(x.f?'Cobrar':'Sin cargo')+'</button><button class="r" onclick="qty('+i+',-999)">✖</button></div></div>'}).join(''):'<div class="empty">Carrito vacío.</div>';
- $('tot').textContent=$$(total());$('cc').textContent=cart.length?' · '+$$(total())+' ('+cart.reduce(function(a,x){return a+x.c},0)+')':'';$('bp').disabled=$('bw').disabled=!cart.length;saveCart()}
+ $('tot').textContent=$$(total());var cv=$('cart');if(cart.length>cartN)cv.scrollTop=cv.scrollHeight;cartN=cart.length;$('cc').textContent=cart.length?' · '+$$(total())+' ('+cart.reduce(function(a,x){return a+x.c},0)+')':'';$('bp').disabled=$('bw').disabled=!cart.length;saveCart()}
 function fecha(){var d=new Date();return d.toLocaleDateString('es-AR')+' '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})}
 function fTel(t){return String(t).replace(/^(\d{4})(\d{4})$/,'$1-$2')}
 function fWa(t){return String(t).replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2-$3')}
 function saludo(){var h=new Date().getHours();return h<12?'¡BUENOS DÍAS!':h<20?'¡BUENAS TARDES!':'¡BUENAS NOCHES!'}
 function fest(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(m===0&&n<=5)return '¡FELIZ '+d.getFullYear()+'!';if(m!==11)return '';return n<=25?'¡FELIZ NAVIDAD!':'¡PRÓSPERO AÑO NUEVO!'}
 function imprimir(){if(!cart.length)return;
- var css='@page{size:80mm auto;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}body{width:100%;padding:4mm 6mm 10mm;font:600 17px/1.25 Arial,Helvetica,sans-serif;color:#000}.c{text-align:center}.nm{font-size:26px;font-weight:900;letter-spacing:.05em}.sm{font-size:15px;font-weight:600}.ln{border-top:2px solid #000;margin:10px 0}.it{margin-bottom:10px}.it .n{font-size:18px;font-weight:800;word-break:break-word}.r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:18px}.r b{font-weight:900}.tot{border:3px solid #000;border-radius:6px;padding:6px 6px 8px;margin:8px 0;text-align:center}.tot span{display:block;font-size:19px;font-weight:800;letter-spacing:.1em}.tot b{display:block;font-weight:900;line-height:1.1;white-space:nowrap}';
- var tt=$$(total()),tsz=tt.length<=7?34:tt.length<=9?28:23;
+ var css='@page{size:80mm auto;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}body{width:100%;padding:4mm 6mm 10mm;font:600 15px/1.25 Arial,Helvetica,sans-serif;color:#000}.c{text-align:center}.nm{font-size:23px;font-weight:900;letter-spacing:.05em}.sm{font-size:13px;font-weight:600}.ln{border-top:2px solid #000;margin:10px 0}.it{margin-bottom:10px}.it .n{font-size:16px;font-weight:800;word-break:break-word}.r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px}.r b{font-weight:900}.tot{border:3px solid #000;border-radius:6px;padding:6px 6px 8px;margin:8px 0;text-align:center}.tot span{display:block;font-size:16px;font-weight:800;letter-spacing:.1em}.tot b{display:block;font-weight:900;line-height:1.1;white-space:nowrap}';
+ var tt=$$(total()),tsz=tt.length<=7?30:tt.length<=9?25:20;
  var h='<html><head><meta charset="utf-8"><style>'+css+'</style></head><body>'+
  '<div class="c"><div class="nm">'+esc(CFG.nombre)+'</div><div class="sm">'+esc(CFG.dir)+'</div><div class="sm">Tel: '+fTel(CFG.tel)+'</div><div class="sm">WhatsApp: '+fWa(CFG.wa)+'</div></div>'+
  '<div class="ln"></div><div class="c"><div class="sm" style="font-weight:800">TICKET NO FISCAL</div><div class="sm">'+fecha()+'</div></div><div class="ln"></div>'+
  cart.map(function(x){return '<div class="it"><div class="n">'+esc(x.n)+'</div><div class="r"><span>'+x.c+' x '+$$(x.p)+'</span><b>'+(x.f?'SIN CARGO':$$(x.c*x.p))+'</b></div></div>'}).join('')+
  '<div class="ln"></div><div class="tot"><span>TOTAL</span><b style="font-size:'+tsz+'px">'+tt+'</b></div><div class="ln"></div>'+
- '<div class="c"><div class="sm" style="font-weight:800">Farmacia de turno</div><div class="sm">'+esc(CFG.turnos.replace('https://',''))+'</div><div style="margin-top:12px;font-size:20px;font-weight:900">GRACIAS POR SU COMPRA</div><div style="margin-top:4px;font-size:19px;font-weight:800">'+saludo()+'</div>'+(fest()?'<div style="margin-top:6px;font-size:22px;font-weight:900">'+fest()+'</div>':'')+'</div></body></html>';
+ '<div class="c"><div class="sm" style="font-weight:800">Farmacia de turno</div><div class="sm">'+esc(CFG.turnos.replace('https://',''))+'</div><div style="margin-top:12px;font-size:17px;font-weight:900">GRACIAS POR SU COMPRA</div><div style="margin-top:4px;font-size:16px;font-weight:800">'+saludo()+'</div>'+(fest()?'<div style="margin-top:6px;font-size:19px;font-weight:900">'+fest()+'</div>':'')+'</div></body></html>';
  var o=document.getElementById('pf');if(o)o.remove();var f=document.createElement('iframe');f.id='pf';f.style.cssText='position:fixed;left:-9999px;top:0;width:80mm;height:100px;border:0';document.body.appendChild(f);
  var d=f.contentWindow.document;d.open();d.write(h);d.close();setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert('No se pudo imprimir: '+e.message)}},500);
  vaciar();$('q').focus()}
