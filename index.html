@@ -1,212 +1,334 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
 <title>Farmacia Pintar</title>
 <style>
-:root{--bg:#eef1f8;--card:#fff;--text:#1d1d1f;--mut:#6e6e73;--bd:#d6d9e0;--blue:#0a84ff;--green:#30d158;--red:#ff453a;--row:#f4f6fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111318;--card:#1c1f26;--text:#f2f2f4;--mut:#9a9aa3;--bd:#33373f;--row:#262a33}}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,'Segoe UI',system-ui,sans-serif}
-header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-header b{font-size:19px;margin-right:auto}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:600;background:var(--blue);color:#fff}
-button.g{background:var(--row);color:var(--text)}button.r{background:var(--red)}button.w{background:#25d366}
-button:disabled{opacity:.4}
-.tab.on{background:var(--text);color:var(--bg)}
-input,textarea,select{font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--text);width:100%}
-.lay{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;padding:16px;align-items:start}
-@media(max-width:900px){.lay{grid-template-columns:1fr}}
-.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
-.prod{display:flex;gap:10px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--bd);cursor:pointer}
-.prod:hover{background:var(--row)}.prod .n{flex:1;font-weight:600}.prod .p{font-weight:700}
-.it{background:var(--row);border-radius:12px;padding:10px;margin-bottom:8px}
-.it .t{display:flex;justify-content:space-between;gap:8px;font-weight:700}
-.it .m{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
-.it .m button{padding:6px 12px}.it .m input{width:90px;padding:6px}
-.tot{display:flex;justify-content:space-between;font-size:30px;font-weight:800;margin:10px 0}
-.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.row>*{flex:1}
-.ar{display:grid;grid-template-columns:1fr 110px 44px;gap:6px;margin-bottom:6px}
-.mut{color:var(--mut);font-size:14px}
-.empty{padding:24px;text-align:center;color:var(--mut)}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 20px;border-radius:30px;opacity:0;transition:.2s;pointer-events:none}
-#toast.s{opacity:1}
-.v{display:none;padding:16px;max-width:900px;margin:0 auto}
-:root{--bg:#eef2fb;--card:rgba(255,255,255,.6);--text:#0b0b10;--mut:#5f6270;--bd:rgba(255,255,255,.75);--row:rgba(120,120,140,.13);--glow:rgba(10,132,255,.35);--o1:#7aa7ff;--o2:#c9a6ff;--o3:#7ef0d0}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#05060b;--card:rgba(28,30,44,.55);--text:#f5f5f7;--mut:#9a9db0;--bd:rgba(255,255,255,.1);--row:rgba(255,255,255,.07);--glow:rgba(10,132,255,.55);--o1:#1d4ed8;--o2:#7c3aed;--o3:#0891b2}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#05060b;--card:rgba(28,30,44,.55);--text:#f5f5f7;--mut:#9a9db0;--bd:rgba(255,255,255,.1);--row:rgba(255,255,255,.07);--glow:rgba(10,132,255,.55);--o1:#1d4ed8;--o2:#7c3aed;--o3:#0891b2}
-body{background:var(--bg);font-family:-apple-system,'SF Pro Display','Inter','Segoe UI',system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;min-height:100vh}
-.aur{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.6;animation:fl 18s ease-in-out infinite alternate}
-.aur i:nth-child(1){width:55vw;height:55vw;background:var(--o1);left:-12vw;top:-18vw}
-.aur i:nth-child(2){width:50vw;height:50vw;background:var(--o2);right:-12vw;top:5vh;animation-delay:-6s}
-.aur i:nth-child(3){width:45vw;height:45vw;background:var(--o3);left:25vw;bottom:-25vw;animation-delay:-12s}
-.aur:after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 5%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 25%,#000 5%,transparent 70%);opacity:.45}
-@keyframes fl{to{transform:translate(8vw,6vw) scale(1.18)}}
-@media(prefers-reduced-motion:reduce){.aur i{animation:none}}
-header,.box{background:var(--card);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--bd);box-shadow:0 20px 50px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.22)}
-.box{border-radius:26px;padding:16px}
-header{border-radius:0 0 26px 26px;border-top:0;padding:12px 24px}
-header b{font-weight:700;letter-spacing:.14em;font-size:17px;background:linear-gradient(90deg,#4aa8ff,#bf5af2,#30d5c8);-webkit-background-clip:text;background-clip:text;color:transparent}
-button{border-radius:980px;background:linear-gradient(180deg,#4aa8ff,#0a84ff);box-shadow:0 6px 18px var(--glow);transition:transform .15s,filter .15s}
-button:hover{filter:brightness(1.1)}button:active{transform:scale(.96)}
-button.g{background:var(--row);color:var(--text);box-shadow:none}
-button.r{background:linear-gradient(180deg,#ff6b61,#ff453a);box-shadow:0 6px 18px rgba(255,69,58,.35)}
-button.w{background:linear-gradient(180deg,#46e27a,#30d158);box-shadow:0 6px 18px rgba(48,209,88,.35)}
-.tab.on{background:var(--text);color:var(--bg);box-shadow:none}
-input,textarea,select{background:var(--row);border:1px solid var(--bd);border-radius:16px;color:var(--text)}
-#q{font-size:20px;padding:16px 20px;border-radius:20px;background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-input:focus,textarea:focus{outline:none;border-color:#0a84ff;box-shadow:0 0 0 4px var(--glow)}
-.prod{border-radius:14px;transition:background .15s,transform .15s}.prod:hover{background:var(--row);transform:translateX(3px)}
-.it{border-radius:20px;border:1px solid var(--bd);background:var(--row)}
-.tot span:last-child{font-size:34px;letter-spacing:-.03em;background:linear-gradient(90deg,#4aa8ff,#bf5af2);-webkit-background-clip:text;background-clip:text;color:transparent}
-#ban{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:12px 16px;border-radius:20px;border:1px solid rgba(255,159,10,.5);background:rgba(255,159,10,.14)}
-#ban span{flex:1;font-weight:600}
-.ar{grid-template-columns:1fr 96px 72px 90px 44px;align-items:center}
-@media(max-width:700px){.ar{grid-template-columns:1fr 1fr}}
-#toast{background:rgba(30,30,34,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+:root{
+  --bg:#000; --text:#f5f5f7; --muted:rgba(245,245,247,.6);
+  --glass:rgba(255,255,255,.07); --glass-hover:rgba(255,255,255,.13);
+  --stroke:rgba(255,255,255,.14); --shadow:0 10px 40px rgba(0,0,0,.45);
+  --orb1:#0a84ff; --orb2:#bf5af2; --orb3:#30d158;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#f5f5f7; --text:#1d1d1f; --muted:rgba(29,29,31,.6);
+    --glass:rgba(255,255,255,.6); --glass-hover:rgba(255,255,255,.9);
+    --stroke:rgba(0,0,0,.08); --shadow:0 10px 40px rgba(0,0,0,.08);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{
+  margin:0;min-height:100%;font-family:var(--font);color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0) 0 calc(60px + env(safe-area-inset-bottom,0));
+}
+/* Fondo con luces difuminadas */
+.orbs{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:linear-gradient(160deg,#021219 0%,#042a33 38%,#071a3a 70%,#0b0b2a 100%);
+}
+.orbs .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+.orbs .b1{width:60vmax;height:60vmax;background:radial-gradient(circle,#00e5b0,transparent 65%);top:-25vmax;left:-20vmax;animation:d1 22s ease-in-out infinite alternate}
+.orbs .b2{width:55vmax;height:55vmax;background:radial-gradient(circle,#0a84ff,transparent 65%);top:20%;right:-25vmax;animation:d2 26s ease-in-out infinite alternate}
+.orbs .b3{width:50vmax;height:50vmax;background:radial-gradient(circle,#8b5cf6,transparent 65%);bottom:-28vmax;left:15%;animation:d3 30s ease-in-out infinite alternate}
+/* Malla tecnológica */
+.orbs .mesh{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(120,255,230,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,255,230,.08) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);
+}
+/* Cruces de farmacia flotando */
+.orbs .cx{position:absolute;width:var(--s);height:var(--s);opacity:.22;animation:fl var(--t) ease-in-out infinite alternate}
+.orbs .cx::before,.orbs .cx::after{content:"";position:absolute;background:linear-gradient(145deg,#7dffe0,#4cc9ff);border-radius:3px;box-shadow:0 0 18px rgba(0,229,176,.7)}
+.orbs .cx::before{left:35%;right:35%;top:0;bottom:0}
+.orbs .cx::after{top:35%;bottom:35%;left:0;right:0}
+/* Latido (ECG) */
+.orbs .ecg{position:absolute;left:0;bottom:6%;width:100%;height:120px;opacity:.5}
+.orbs .ecg path{fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:420 1580;filter:drop-shadow(0 0 6px #2dd4bf);animation:ecg 6s linear infinite}
+.orbs .ecg .base{stroke:rgba(94,234,212,.12);stroke-dasharray:none;filter:none;animation:none}
+@keyframes d1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
+@keyframes d2{to{transform:translate(-20vmax,-10vmax) scale(1.1)}}
+@keyframes d3{to{transform:translate(14vmax,-14vmax) scale(1.2)}}
+@keyframes fl{to{transform:translateY(-34px) rotate(25deg)}}
+@keyframes ecg{from{stroke-dashoffset:420}to{stroke-dashoffset:-1580}}
+@media (prefers-color-scheme:light){
+  .orbs{background:linear-gradient(160deg,#eafff8 0%,#e3f4ff 45%,#efe9ff 100%)}
+  .orbs .blob{opacity:.4}
+  .orbs .mesh{background-image:linear-gradient(rgba(0,120,110,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,120,110,.08) 1px,transparent 1px)}
+  .orbs .cx{opacity:.3}
+}
+@media (prefers-reduced-motion:reduce){.orbs *{animation:none!important}}
 
-.lay{transition:grid-template-columns .35s cubic-bezier(.2,.8,.2,1),column-gap .35s}
-#cartbox{min-width:0;overflow:hidden;transition:opacity .25s,visibility .35s,padding .35s}
-.lay.sin{grid-template-columns:minmax(0,1fr) 0px;column-gap:0}
-.lay.sin #cartbox{opacity:0;visibility:hidden;padding-left:0;padding-right:0;border-width:0}
-@media(max-width:900px){.lay.sin{grid-template-columns:1fr}.lay.sin #cartbox{display:none}}
-@media(prefers-reduced-motion:reduce){.lay,#cartbox{transition:none}}
+/* Barra superior de vidrio */
+.nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px clamp(18px,4vw,48px);
+  background:var(--glass);border-bottom:1px solid var(--stroke);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+.brand span{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;
+  background:linear-gradient(145deg,#30d158,#0a84ff);box-shadow:0 4px 12px rgba(10,132,255,.4);
+}
+#clock{font-variant-numeric:tabular-nums;font-weight:500;color:var(--muted);font-size:.95rem}
 
-.rx{color:#ff3b30;font-weight:800;animation:rxb 1.6s ease-in-out infinite}
-@keyframes rxb{50%{opacity:.4}}
-.rxin{color:#ff3b30!important;font-weight:700}
-@media(prefers-reduced-motion:reduce){.rx{animation:none}}
+main{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.hero{padding:clamp(36px,7vw,72px) 0 8px}
+.hero h1{margin:0;font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.hero p{margin:10px 0 0;color:var(--muted);font-size:clamp(1rem,2.2vw,1.25rem);text-transform:capitalize}
 
-.chd{display:flow-root}
-#cartbox{position:sticky;top:76px}
-#cartbox.alto{position:static}
-@media(max-width:900px){#cartbox{position:static}}
-.it{padding:8px 10px;margin-bottom:6px}.it .m{gap:6px;margin-top:6px}.it .m button{padding:6px 9px}.it .m input{width:74px;padding:6px}
+/* Buscador */
+.search{
+  margin:28px 0 8px;display:flex;align-items:center;gap:10px;
+  padding:0 16px;height:48px;border-radius:14px;max-width:440px;
+  background:var(--glass);border:1px solid var(--stroke);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  transition:box-shadow .2s,border-color .2s;
+}
+.search:focus-within{border-color:#0a84ff;box-shadow:0 0 0 4px rgba(10,132,255,.25)}
+.search svg{width:18px;height:18px;flex:none;opacity:.55}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:1rem}
+.search input::placeholder{color:var(--muted)}
 
-.aur{background:linear-gradient(135deg,#d9fff4,#d6ecff,#ece0ff,#d9fff4);background-size:300% 300%;animation:gm 26s ease infinite}
-:root[data-theme="dark"] .aur{background:linear-gradient(135deg,#02171d,#053a3f,#0a2a66,#1a0f5c,#02171d);background-size:300% 300%;animation:gm 26s ease infinite}
-.aur i{opacity:.5;animation:fl 14s ease-in-out infinite alternate}
-.aur i:nth-child(1){background:#00e5b0}.aur i:nth-child(2){background:#2f7bff}.aur i:nth-child(3){background:#9b5cff}
-@keyframes gm{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes fl{to{transform:translate(14vw,10vw) scale(1.25)}}
-@media(prefers-reduced-motion:reduce){.aur,.aur i{animation:none}}
-</style></head><body>
-<div class="aur"><i></i><i></i><i></i></div><header><b onclick="ir('venta');scrollTo(0,0)" onkeydown="if(event.key==='Enter')ir('venta')" role="link" tabindex="0" style="cursor:pointer" title="Ir a la pantalla principal">✚ FARMACIA PINTAR</b>
-<button class="tab on" id="t-venta" onclick="tabCalc()">🧮 Calculadora<span id="cc"></span></button>
-<button class="tab g" id="t-admin" onclick="ir('admin')">🔒 Admin</button><button class="g" onclick="tema()" title="Claro / oscuro">🌓</button></header>
+/* Secciones */
+section{margin-top:38px}
+section h2{margin:0 0 14px 4px;font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 
-<div id="venta" class="lay">
- <div><input id="q" placeholder="🔍 Buscar producto…" autocomplete="off">
-  <div class="box" style="margin-top:10px;padding:4px" id="lista"></div></div>
- <div class="box" id="cartbox"><div class="chd"><b>🧮 CALCULADORA</b> <button class="g" style="float:right;padding:6px 12px;margin-left:6px" onclick="calc(false)" title="Cerrar">✕</button><button class="g" style="float:right;padding:6px 12px" onclick="vaciar()">Vaciar</button></div>
-  <div class="tot"><span>TOTAL</span><span id="tot">$0</span></div>
-  <div class="row"><button id="bp" onclick="imprimir()">🖨️ Imprimir</button><button class="w" id="bw" disabled>💬 WhatsApp (próximamente)</button></div>
-  <div id="cart" style="margin-top:12px"></div>
-  <details><summary class="mut">➕ Producto que no está en la lista</summary>
-   <div class="row"><input id="mn" placeholder="Nombre" style="flex:2 1 100%"><input id="mp" type="number" placeholder="Precio"><button onclick="manual()">Añadir</button></div></details>
- </div>
+/* Tarjetas */
+.card{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  min-height:140px;padding:22px 12px;border-radius:24px;text-align:center;text-decoration:none;
+  color:var(--text);font:inherit;font-weight:600;font-size:.95rem;letter-spacing:-.01em;cursor:pointer;
+  background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--shadow);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .35s;
+}
+button.card{appearance:none}
+.card::after{ /* brillo suave en el borde superior */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 40%);opacity:.6;
+}
+.card:hover{transform:translateY(-4px) scale(1.025);background:var(--glass-hover);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.card:active{transform:scale(.97)}
+.card:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+.ico{
+  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;
+  background:var(--g);box-shadow:0 8px 20px -6px var(--c),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.card[hidden],section[hidden]{display:none}
+
+/* Colores por botón */
+.t-cofasa{--g:linear-gradient(145deg,#ffb340,#ff9500);--c:#ff9500}
+.t-youtube{--g:linear-gradient(145deg,#ff6961,#ff3b30);--c:#ff3b30}
+.t-mp{--g:linear-gradient(145deg,#32c5ff,#009ee3);--c:#009ee3}
+.t-gen{--g:linear-gradient(145deg,#c084fc,#8b5cf6);--c:#8b5cf6}
+.t-pami{--g:linear-gradient(145deg,#4dd0e1,#06b6d4);--c:#06b6d4}
+.t-colegio{--g:linear-gradient(145deg,#5ee27f,#30d158);--c:#30d158}
+.t-plat{--g:linear-gradient(145deg,#8e9aaf,#475569);--c:#475569}
+.t-iosfar{--g:linear-gradient(145deg,#40e0d0,#14b8a6);--c:#14b8a6}
+.t-iosfaa{--g:linear-gradient(145deg,#f07cf7,#d946ef);--c:#d946ef}
+.t-silfab{--g:linear-gradient(145deg,#5ac8fa,#0ea5e9);--c:#0ea5e9}
+.t-meppes{--g:linear-gradient(145deg,#ff7a93,#f43f5e);--c:#f43f5e}
+.t-turnos{--g:linear-gradient(145deg,#5ea8ff,#0a84ff);--c:#0a84ff}
+.t-farmasun{--g:linear-gradient(145deg,#94a3b8,#64748b);--c:#64748b}
+.t-mail{--g:linear-gradient(145deg,#ffa05c,#f97316);--c:#f97316}
+.t-osde{--g:linear-gradient(145deg,#b66bff,#9333ea);--c:#9333ea}
+.t-rozman{--g:linear-gradient(145deg,#34d9a5,#10b981);--c:#10b981}
+
+.empty{display:none;text-align:center;color:var(--muted);padding:60px 0}
+
+/* Ventana emergente */
+.modal{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+}
+.modal.open{opacity:1;visibility:visible}
+.sheet{
+  position:relative;width:100%;max-width:420px;padding:28px 22px 22px;border-radius:28px;
+  background:var(--glass);border:1px solid var(--stroke);box-shadow:0 30px 80px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:saturate(180%) blur(40px);backdrop-filter:saturate(180%) blur(40px);
+  background-color:rgba(40,40,45,.55);
+  transform:translateY(24px) scale(.96);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme:light){.sheet{background-color:rgba(255,255,255,.75)}}
+.modal.open .sheet{transform:none}
+.sheet h3{margin:0 0 4px;text-align:center;font-size:1.3rem;letter-spacing:-.02em}
+.sheet p{margin:0 0 20px;text-align:center;color:var(--muted);font-size:.9rem}
+.close{
+  position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--glass-hover);color:var(--text);font-size:18px;line-height:1;display:grid;place-items:center;
+}
+.opt{
+  display:flex;flex-direction:column;gap:2px;padding:15px 18px;margin-top:10px;border-radius:16px;
+  text-decoration:none;color:#fff;font-weight:600;transition:transform .25s,filter .25s;
+}
+.opt small{font-weight:400;opacity:.85;font-size:.8rem}
+.opt:hover{transform:scale(1.02);filter:brightness(1.08)}
+.opt:active{transform:scale(.98)}
+.opt:focus-visible,.close:focus-visible{outline:3px solid #0a84ff;outline-offset:2px}
+.opt.ok{background:linear-gradient(145deg,#34d058,#22a447)}
+.opt.no{background:linear-gradient(145deg,#ff6961,#e0352b)}
+
+.footer-fecha{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0));right:16px;font-size:.72rem;color:var(--muted);opacity:.8;z-index:40}
+
+/* Aparición inicial única */
+@media (prefers-reduced-motion:no-preference){
+  .hero,.search,section{animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+  .search{animation-delay:.08s}section:nth-of-type(1){animation-delay:.14s}
+  section:nth-of-type(2){animation-delay:.2s}section:nth-of-type(3){animation-delay:.26s}section:nth-of-type(4){animation-delay:.32s}
+  @keyframes in{from{opacity:0;transform:translateY(16px)}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="mesh"></div>
+  <span class="cx" style="--s:46px;--t:9s;left:8%;top:22%"></span>
+  <span class="cx" style="--s:28px;--t:12s;left:82%;top:14%"></span>
+  <span class="cx" style="--s:64px;--t:15s;left:90%;top:62%"></span>
+  <span class="cx" style="--s:34px;--t:11s;left:14%;top:70%"></span>
+  <span class="cx" style="--s:22px;--t:8s;left:48%;top:48%"></span>
+  <svg class="ecg" viewBox="0 0 2000 120" preserveAspectRatio="none">
+    <path class="base" d="M0 60H500l30-8 20 8h60l25-50 35 100 30-60 20 10h280l30-8 20 8h60l25-50 35 100 30-60 20 10h840"/>
+    <path d="M0 60H500l30-8 20 8h60l25-50 35 100 30-60 20 10h280l30-8 20 8h60l25-50 35 100 30-60 20 10h840"/>
+  </svg>
 </div>
 
-<div id="admin" class="v">
- <div id="login" class="box" style="max-width:360px;margin:30px auto">
-  <h3 style="margin-top:0">Ingreso administrador</h3>
-  <input id="u" placeholder="Usuario" autocomplete="off"><div class="row"><input id="pw" type="password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')entrar()"></div>
-  <div class="row"><button onclick="entrar()">Entrar</button></div><div id="le" class="mut" style="color:var(--red)"></div></div>
- <div id="panel" style="display:none">
-  <div class="row" style="margin:0 0 12px"><button class="r" onclick="salir()">🔒 Cerrar sesión</button></div>
-  <div class="box"><b>📈 Aumento de precios</b>
-   <div class="row"><input id="pct" type="number" step="0.1" placeholder="% de aumento sobre el costo (ej: 10)">
-   <select id="alc"><option value="f">Solo los que coinciden con la búsqueda de abajo</option><option value="t">TODOS los productos</option></select>
-   </div>
-   <div class="row"><button onclick="aumento()">Aplicar</button><button class="g" onclick="deshacer()">↩ Deshacer último aumento</button></div></div>
-  <div class="box" style="margin-top:12px"><b>➕ Nuevo producto</b>
-   <div class="row"><input id="an" placeholder="Nombre" style="flex:3"><input id="ap" type="number" step="any" placeholder="Costo $"><input id="aa" type="number" step="0.1" placeholder="% aumento"><button onclick="alta()">Agregar</button></div></div>
-  <div class="box" style="margin-top:12px"><b>✏️ Editar productos</b>
-   <div class="row" style="margin:8px 0"><input id="aq" placeholder="Buscar para editar…" style="flex:3"><button onclick="imprimirLista()">🖨️ Imprimir lista</button></div><div id="ed"></div></div>
-   </div>
+<header class="nav">
+  <div class="brand"><span>💊</span>Farmacia Pintar</div>
+  <span id="clock"></span>
+</header>
+
+<main>
+  <div class="hero">
+    <h1 id="saludo">Hola</h1>
+    <p id="fecha"></p>
+  </div>
+
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar acceso…" autocomplete="off" aria-label="Buscar acceso">
+  </label>
+
+  <section>
+    <h2>Más usados</h2>
+    <div class="grid">
+      <a class="card t-cofasa" href="https://docs.google.com/forms/d/e/1FAIpQLSdUhc3wLRfU9C6QzU5G2EuIo4CeXpHN_tO_REw4JvWJ__hsvA/viewform" target="_blank" rel="noopener"><span class="ico">📦</span>Recepción Cofasa</a>
+      <button class="card t-plat" type="button" onclick="abrirModal()"><span class="ico">🛒</span>Plataforma</button>
+      <a class="card t-gen" href="https://script.google.com/macros/s/AKfycbxlVmWygkEfgFNjsMxxn1XsRvmKaCkixNy_CS37VrizWEJFAGQK1WhAKwoTtj0Tc6gT/exec" target="_blank" rel="noopener"><span class="ico">💊</span>Genéricos</a>
+      <a class="card t-colegio" href="https://www.colfarmaonline.org.ar" target="_blank" rel="noopener"><span class="ico">🎓</span>Colegio</a>
+      <a class="card t-mp" href="https://www.mercadopago.com.ar/collections" target="_blank" rel="noopener"><span class="ico">💳</span>Mercado Pago</a>
+      <a class="card t-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="ico">▶️</span>YouTube</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pedidos y droguerías</h2>
+    <div class="grid">
+      <a class="card t-cofasa" href="https://docs.google.com/forms/d/e/1FAIpQLSdUhc3wLRfU9C6QzU5G2EuIo4CeXpHN_tO_REw4JvWJ__hsvA/viewform" target="_blank" rel="noopener"><span class="ico">📦</span>Recepción Cofasa</a>
+      <button class="card t-plat" type="button" onclick="abrirModal()"><span class="ico">🛒</span>Plataforma</button>
+      <a class="card t-farmasun" href="https://app.drogueriafarmasun.com.ar/login" target="_blank" rel="noopener"><span class="ico">🚚</span>Farmasun</a>
+      <a class="card t-rozman" href="https://script.google.com/macros/s/AKfycbxIJEUw-NSdU41qkWa_0bLOaMC6sJkUIHcQDY7kHefdHvue43ifRPthSPBSFrJoHFg8/exec" target="_blank" rel="noopener"><span class="ico">🏷️</span>Rozman</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Obras sociales</h2>
+    <div class="grid">
+      <a class="card t-pami" href="https://script.google.com/macros/s/AKfycbzUO-P6VCYTYm2HUQpFC80pgUK7S01iYqx8qgHJ3xQByjxCifHYdcCuysrpxgPDRK8K5A/exec" target="_blank" rel="noopener"><span class="ico">🧓</span>Afiliados PAMI</a>
+      <a class="card t-iosfar" href="https://www.misvalidaciones.com.ar/" target="_blank" rel="noopener"><span class="ico">📋</span>IOSFA Recetas</a>
+      <a class="card t-iosfaa" href="https://validador.iosfa.gob.ar/ValidadorSUA1" target="_blank" rel="noopener"><span class="ico">🪪</span>IOSFA Afiliado</a>
+      <a class="card t-silfab" href="https://silfab.turnosdefarmacias.info" target="_blank" rel="noopener"><span class="ico">🩺</span>Silfab</a>
+      <a class="card t-meppes" href="http://sistemasl.ioma.gba.gov.ar/sistemas/meppes_farmacias/index.php" target="_blank" rel="noopener"><span class="ico">💉</span>Meppes</a>
+      <a class="card t-osde" href="https://extranet.osde.com.ar/" target="_blank" rel="noopener"><span class="ico">🏥</span>OSDE</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Gestión y herramientas</h2>
+    <div class="grid">
+      <a class="card t-gen" href="https://script.google.com/macros/s/AKfycbxlVmWygkEfgFNjsMxxn1XsRvmKaCkixNy_CS37VrizWEJFAGQK1WhAKwoTtj0Tc6gT/exec" target="_blank" rel="noopener"><span class="ico">💊</span>Genéricos</a>
+      <a class="card t-turnos" href="https://turnos.farmaciapintar.uk" target="_blank" rel="noopener"><span class="ico">📅</span>Turnos</a>
+      <a class="card t-colegio" href="https://www.colfarmaonline.org.ar" target="_blank" rel="noopener"><span class="ico">🎓</span>Colegio</a>
+      <a class="card t-mp" href="https://www.mercadopago.com.ar/collections" target="_blank" rel="noopener"><span class="ico">💳</span>Mercado Pago</a>
+      <a class="card t-mail" href="https://mail.google.com/mail/u/1/" target="_blank" rel="noopener"><span class="ico">✉️</span>Mail</a>
+      <a class="card t-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="ico">▶️</span>YouTube</a>
+    </div>
+  </section>
+
+  <p class="empty" id="empty">No hay accesos que coincidan con tu búsqueda.</p>
+</main>
+
+<div class="modal" id="modalPlataforma" onclick="cerrarModal()" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt" onclick="event.stopPropagation()">
+    <button class="close" type="button" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
+    <h3 id="mt">Plataforma Cofasa</h3>
+    <p>Elegí el servidor de pedidos</p>
+    <a class="opt ok" href="http://pedido1.cofasa.com.ar/Account/LogOn?ReturnUrl=%2f" target="_blank" rel="noopener" onclick="cerrarModal()">Pedido 1<small>Servidor principal</small></a>
+    <a class="opt no" href="http://pedido2.cofasa.com.ar/Account/LogOn?ReturnUrl=%2f" target="_blank" rel="noopener" onclick="cerrarModal()">Pedido 2<small>No usar si anda el 1</small></a>
+    <a class="opt no" href="http://servicios.cofasa.com.ar/COFASA/Home/SeleccionarCliente?Areas=COFASA" target="_blank" rel="noopener" onclick="cerrarModal()">Pedido 3<small>No usar si andan los otros dos</small></a>
+  </div>
 </div>
-<div id="toast"></div>
+
+<div class="footer-fecha">Último cambio 25/06/26 8:33 am</div>
 
 <script>
-var CFG={nombre:'FARMACIA PINTAR',dir:'AV REMIGIO LOPEZ 2393 - SAN MIGUEL',tel:'44555502',wa:'1158183466',turnos:'https://turnos.farmaciapintar.uk',user:'vicente',pass:'1234',red:10};
-var SEEDV='2026-12-07';
-var SEED=[["AC. FOLICO 1 x10",2400],["AC. FOLICO 5 x10",3570],["ACENOCUMAROL 4MG x10",5500],["ACICLOVIR 800 x5",7200],["AGUA DESMINERALIZADA X 250CC",4500],["AGUA DESMINERALIZADA X 500 ML",6800],["AGUA DESMINERALIZADA X 1000 CC",14000],["AGUA ESTÈRIL SACHET X ML",3500],["AGUA OXIGENADA 10 100cc",900],["AGUA OXIGENADA 10 250cc",1800],["AGUA OXIGENADA 10 500cc",2300],["AGUA OXIGENADA 10 1litro",3600],["ALCOHOL 250CC",1400],["ALCOHOL 500CC",2600],["ALCOHOL 1 LITRO",4800],["ALIKAL x2",1000],["AMIKACINA 500 AMP:",5350],["AMIODORONA x10",4500],["AMLODIPINA 5 x10",2800],["AMLODIPINA 10 x10",3100],["AMOX 500 + CLAV x8",7850],["AMOX + CLAV x7",8000],["AMOX 1000 x10",7200],["AMOXICILINA 250 X 90",7000],["AMOX 500 SUSP",8800],["termometro",6700],["AMOX 400 + CLAV",11000],["AMOX 500 x8",3000],["AMOX 750 SUSP",9500],["AMOX 875 x8",5600],["AMPICILNA 1000 x8",11300],["AMPICILNA 500 x8",6600],["ATENOLOL 25 x10",2200],["ATENOLOL 50 x10",2400],["ATENOLOL 100 x10",3000],["ATORVASTATINA 10 x10",3700],["ATORVASTATINA 20 x10",4500],["ATORVASTATINA 40 x10",11500],["AZITROMICINA 500 COMP x3",4000],["AZITROMICINA 500 SUSP",9900],["AZUFRE EN BARRA x5",3000],["BAYASPIRINA LIMON",2000],["BAYASPIRINA x10",3300],["BAYASPIRINA FORTE x10",3500],["BEFOL B12 x 10",13000],["BETAMETASONA AMP",5300],["BETAMETASONA 0,5x15 COMP",4000],["BETAMETASONA GTS",3500],["BIPERIDENO x10",3300],["BROMEXINA JB AD",10800],["BROMEXINA JB PED",11200],["BUDESONIA 100MG GTS.X 20 ML",12200],["BUSCAPINA DUO x10",11200],["BUSCAPINA COMPUESTA x10",12000],["BUSCAPINA CTA HOSPITALARIA X 10",9000],["BUSCAPINA AMP",5700],["CAFIASPIRINA x10",3000],["CAFIASPIRINA PLUS x10",3800],["CARBAMAZEPINA x10",4800],["CARBON ACTIVADO",2500],["CEFALEXINA 1000 x8",8700],["CEFALEXINA 500 x8",3900],["CEFALEXINA 500X90ML",9800],["CEFALEXINA 250x90",7200],["CEPILLO UÑAS",2000],["CIPROFLOXACINA 500 X 10 COMP:",8200],["CIPROFLOXACINA SACHET X 200ML",18550],["CLARITROMICINA 125 MG. x",12750],["CLARITRO 250 MG SUSP",21600],["CLARITROMICINA 500 x8",11000],["CLINDAMICINA 300MG",8700],["CLOPIDROGEL x15",12500],["CLORURO DE POTASIO AMP:",4900],["DENVERMUCK UNIDAD",1000],["DEXAMETASONA AMP 4 MG",5000],["DEXAMETASONA COMP 4MG",8000],["DEXAMETASONA COMP 0,5",4600],["DICLOFENAC + PRIDINOL X10",3500],["DICLOFENAC AMPOLLA",2500],["DICLOFENAC AMPOLLA B12",8700],["DICLOFENAC POTASICO 50 X10",4000],["DICLOFENAC POTASICO 75 X10",4500],["DICLOFENAC SODICO 75 X15",3000],["DICLOFENAC SODICO 100 X15",2800],["DIFENHIDRAMINA 50 MG X10",8200],["DIFENHIDRAMINA JARABE",7200],["DIPIRONA AMP",1100],["DIPIRONA COMP",7100],["DIPIRONA SUSP",8300],["DOMPERIDONA 10MG X 20COMP.",5200],["DUFLEGRIP X10",4000],["ELECTRODO CARDIO",700],["ENALAPRIL 5MG X10",1500],["ENALAPRIL 10MG X10",2700],["ENALAPRIL 20MG X10",2950],["ERITROMICINA 500MG X8",9600],["ESPIRONOLACTONA 25 MG X10",4500],["ESPIRONOLACTONA 100MG X10X COMP:",6800],["FABOGESIC 400 X10",3500],["FABOGESIC 600 X10",9500],["FENITOINA SODICA X10",6000],["FENOFIBRATO 200 X10",7900],["FERULA DIGITAL 1X50CM",2600],["FABOGESIC B 12X15 COMP.",15300],["FLUCONAZOL 150MG X2",3000],["FUROSEMIDA 40MG X10",2900],["FUROSEMIDA 40 MG.X 20 COMP.",5000],["GABAPENTIN 300MG X10",6000],["GENIOL 500 X8",2700],["GENIOL 1GR X8",3100],["GENIOL FORTE X8",3300],["GENTAMICINA AMP",3800],["GLIBLENCLAMIDA 5MG X10",2100],["HIDROCLOROTIAZIDA 25 X15",4000],["HIDROCLOROTIAZIDA 25 X10",4900],["IBUPROFENO 400 X10",2200],["IBUPROFENO 600 X10",3200],["IBUPROFENO 2%",4950],["IBUPROFENO 4%",7200],["INMUNOGRIP",4100],["IPRATROPIO GOTAS",8300],["JERINGA 1 CC C/A 13/3",250],["JERINGA 3 CC C/A 40/8",250],["JERINGA 5 CC C/A 40/8",300],["JERINGA 10 CC C/A 40/8",400],["JERINGA 20 CC S/ AGUJA",450],["JERINGA +AGUJA N60",900],["KETEROLAC 10MG X10",2700],["KETEROLAC 20MG X10",3700],["KETOROLAC AMPOLLA",2800],["KETEROLAC SUBLINGüAL X10",3000],["LEVOFLOXACINA 500 X 7",10100],["LEVOFLOXACINA 750 X 5",11000],["LIDACINA JALEA TOPICA X 25 ML",7800],["LIDOCAINA JALEA 2% X 50 ML",8900],["LIDOCAINA 2% S/EPINEFRINA AMP.",1800],["LOPERAMIDA X10",2900],["LORATADINA 10MG X10",2700],["LOSARTAN 50 X10",3200],["LOSARTAN 100 X10",3900],["MANTECA DE CACAO DISMAR",2000],["MANTECA DE CACAO PARADARM",2600],["MEBENDAZOL COMP X6",6900],["MEBENDAZOL SUSP",6900],["MEJORAL 80MG X10",3300],["MEJORAL 160MG x 10",5400],["METRONIDAZOL x 120ML",9500],["MYLANTA ANTIACIDO PASTILLAS X8",4800],["MELOXICAM 15MG X10",7200],["MEPREDNISONA 4MG X10",4000],["MEPREDNISONA 8MG X10",5800],["MEPREDNISONA 40MG X10",14000],["MEPREDNISONA GTS",9000],["METFORMINA 500GRX10",2000],["METFORMINA 850MG X10",3000],["METFORMINA 1GR X10",4300],["METOCLOPARMIDA AMP",3000],["METOCLOPRAMIDA COMP X 15 COMP.",3900],["METOCLOPRAMIDA GTS 2%",5200],["METOCLORPAMIDA 5 % gts.",6200],["MIGRAL 500 X10",6000],["MIGRAL COMPUESTO X10",6000],["NAPROXENO 500 X10",7500],["NISTATINA SUSP",18800],["NORFLOXACINA X10",6000],["OMEPRAZOL 20 X15",3000],["OMEPRAZOL 20 PEPARADO x UNID",270],["PANCLO B12 AMP",9000],["PANTOPRAZOL 20 X15",4800],["PANTOPRAZOL 40 X14",7700],["PARACETAMOL 1000 X10",2700],["PARACETAMOL 500 X10",2600],["PARACETAMOL % JARABE",1800],["PARACETAMOL GTS",4500],["PASTILLA DE CARBON X10",3000],["PENICILINA 2400000 AMP",13000],["ROSUVASTATINA 5 X10",2100],["ROSUVASTATINA 10 X10",4500],["ROSUVASTATINA 20 X10",5700],["ROSUVASTATINA 40 X10",9460],["SALBUTAMOL GTS",4500],["SALBUTAMOL PUFF OFERTA POR UNO AEROLEP - SALBUDEN",18500],["SALES DE REHIDRATACION UNIDAD",3500],["SERTAL COMPUESTO X10",9500],["SILDENAFIL 100 X2",4000],["SILDENAFIL 50 X2",3000],["SILDENAFIL MASTICA X2",2800],["SULFATO FERROSO 200 X 15 COMP",3400],["SULFATO FERROSO GTS",5800],["SULFAMETOXAZOL 800+ TRIMETRO. 160 X 10COMP.",7800],["SULFAMETOXAZOL + TRIMETRO. SUSP",11500],["TAFIROL 500",3600],["TAFIROL FORTE",4300],["TAFIROL 1GR",3000],["TAFIROL PLUS",5100],["TAMSULOSINA 0,4 X 15 CPS.",12700],["TETRALGIN",6000],["TEST DE EMBARAZO",4000],["TRIMEBUTINA 200 X 10 COMP.",4100],["UVASAL",1500],["VITAMINA ADC",5500],["VITAMINA B COMPLEJO X 15 COMP",3500],["CONTROL DE GLUCEMIA",4000],["ALPRAZOLAM 0.5 (ÚNICAMENTE CON RECETA)",1700],["ALPRAZOLAM 0.5 (ÚNICAMENTE CON RECETA)",2600],["ALPRAZOLAM 1 (ÚNICAMENTE CON RECETA)",2100],["ALPRAZOLAM 1 (ÚNICAMENTE CON RECETA)",3600],["ALPRAZOLAM 2 (ÚNICAMENTE CON RECETA)",4000],["CLONAZEPAM 0.5 (ÚNICAMENTE CON RECETA)",3000],["CLONAZEPAM 0.5 x15 (ÚNICAMENTE CON RECETA)",2900],["CLONAZEPAN 1X10 COMP.",2500],["CLONAZEPAM 2 (ÚNICAMENTE CON RECETA)",3000],["CLONAZEPAN 2 MG X 15 COMP.",3200],["CLORPROMAZINA 25 (ÚNICAMENTE CON RECETA)",3500],["DIAZEPAM 2 (ÚNICAMENTE CON RECETA)",2500],["DIAZEPAM 5 (ÚNICAMENTE CON RECETA)",3000],["DIAZEPAM 10 (ÚNICAMENTE CON RECETA)",3000],["ESCITALOPRAM 10(ÚNICAMENTE CON RECETA)",5000],["ESCITALOPRAM 20 (ÚNICAMENTE CON RECETA)",6500],["FLUOXETINA 20 (ÚNICAMENTE CON RECETA)",5200],["HALOPERIDOL 10 (ÚNICAMENTE CON RECETA)",2600],["LEVOMEPROMAZINA 25X10",5000],["LORAZEPAM 2,5 X 15 COMP. (ÚNICAMENTE CON RECETA)",4000],["LORAZEPAN 2,5 X 10 COMP",1800],["OLANZAPINA 5 x 7 COMP: (ÚNICAMENTE CON RECETA)",8000],["OLANZAPINA 10 X 7 comp.(ÚNICAMENTE CON RECETA)",9800],["PAROXETINA 20 (ÚNICAMENTE CON RECETA)",7800],["PREGABALINA 75 (ÚNICAMENTE CON RECETA)",8600],["PREGABALINA 150 (ÚNICAMENTE CON RECETA)",14200],["PREGABALINA 150 X 15 CPS",15000],["PROMETAZINA 25x10(ÚNICAMENTE CON RECETA)",3800],["QUETIAPINA 25x10(UNICAMENTE CON RECETA)",7900],["QUETIAPINA 100 X10(UNICAMENTE CON RECETA)",10000],["QUETIAPINA 200 (ÚNICAMENTE CON RECETA)",15500],["RISPERIDONA 1 (ÚNICAMENTE CON RECETA)",4500],["RISPERIDONA 2 (ÚNICAMENTE CON RECETA)",6300],["RISPERIDONA 3 (ÚNICAMENTE CON RECETA)",10300],["SERTRALINA 50 (ÚNICAMENTE CON RECETA)",5100],["SERTRALINA 100 (ÚNICAMENTE CON RECETA)",7200],["TRAMADOL 50 (ÚNICAMENTE CON RECETA)",5900],["ZOLPIDEM 10 (ÚNICAMENTE CON RECETA)",3600],["ABOCATH (catéter ) Nº 14-16-18-20-22-24",1800],["ACEITE DE ALMENDRAS",2100],["ACEITE DE RICINO",2400],["ACEITE DE COCO",2200],["ACEITE VERDE X 100ML",18000],["ACIDO BORICO 25GR",900],["ACIDO TRICLOROACETICO 80% X 20ML",30700],["AGUA D´ALIBOUR",2600],["AGUA DESTILADA AMP.X 10 ML.POLIPROPILENO",950],["AGUJAS BUTTERFLY N21",350],["AGUJAS BUTTERFLY N23",350],["AGUJAS BUTTERFLY N25",350],["AGUJAS DE JERINGA 13/3- 25/8 - 40/8 - 50/8",100],["ALCANFOR PASTILLA",1000],["ANTEOJOS",10000],["CREMA ALCANFOR X 60GR (CREMA DE COCDRILO)",9500],["CREMA ANTIBIÓTICA ANTIALÉRGICA",11500],["ANTIMICOTICA SPRY 100CC",14000],["ANTIMICOTICA SPRY 60CC",10000],["AMOXICILINA POR UNIDAD",250],["ANTIMICOTICA CREMA",11000],["AZUFRE EN POLVO",2000],["SARNA BENZOATO DE BENCILO +PERMETRINA X100 GRS",11200],["SARNA BENZOATO DEBENCILO +PERMETRINA X50 GRS",9500],["BICARBONATO SOBRE",550],["BISTURI",300],["BORATO DE SODIO",700],["BORAX 25GR",800],["CASTAÑA DE INDIA UNIDAD",750],["CINTA HIPOALERGENICA 2,5CM",1700],["CINTA HIPOALERGENICA 5,0CM",3300],["CINTA HIPOALERGENICA CON CORTADOR",3200],["CINTA TELA ANGOSTA 2,5X4M",2850],["CINTA TELA ANCGA 5,00 X 4 MTS",4600],["CURITAS X 8",1100],["CLORHEXIDINA 4% SOL.JABONOSA X 50ML",3000],["CLORURO DE MAGNESIO 30GR",2700],["CREMA DE CALENDULA X 30 GR.",15000],["CREMA HIDRATANTE X 400 GRS",26500],["CREMA DE SABAÑONES",2600],["CREMA HIDRATANTE x 50GRS",11200],["CREMA HIDRATANTE 100GR",19000],["CREMA PARA MANCHAS X 40 grs",9000],["CREMA PARA MANOS AGRIETADAS X 60GRS.",11300],["CREMA PARA PSORIASIS X 25 GRS:",6500],["CREMA PARA PSORIASISX 50 GRS.",11000],["CREMA PARA PSORIASIS X 100 GRS",19500],["CREMA PARA ROSACEA NOCTURNA",15500],["CREMA PARA TALONES X 30 GRS:",13000],["CREMA SIMILAR A LA Vick VapoRu",8500],["CREMA SIMILAR A LA MACRIL",10700],["DIADERMINA",3100],["DICLOFENAC POR UNIDAD",200],["DICLOFENAC CREMA",7000],["DICLOFENAC SÔDICO + PRIDINOL X U",500],["DICLOFENAC POTASICO 50 MG + PRIDINOL X U",400],["DICLOFENAC POTASICO 100 MG UNIDAD",700],["FRASCO ESTERIL",1000],["FRASCO ORINA 24HS",8200],["FORMOL EN FRASCO 5%",3700],["FORMOL EN FRASCO 10%",4000],["ESPONJA X",1000],["GASA EN PAQUETE (10X10,20X20,30X30)",6800],["GASA EN SOBRE (10X10)",600],["GASA IODOFORMADA",20000],["GUANTES DE LATEX S / M / L X 100 EUROMIX - CORONET",10000],["GUANTES DE LATES S PAR",250],["GUANTES DE LATEX PAR",250],["GUANTES DE LATEX CAJA M X 100 MEDIGLOVE",7100],["GUANTES DE NITRILO M POR CAJA MEDIGLOVE",13425],["GUANTE DE NITRILO M PAR",300],["GUANTES NITRILO NEGRO REFORZADO X CAJA",15000],["GUANTE DE NITRILO G PAR",350],["GLUCOSA 100GR",7500],["GLUCOSA 50GR",5500],["GLUCOSA 75GR",6500],["GOTAS HEPATICAS",13200],["IODOPOVIDONA SOL.JAB.5% X 60 CC",6000],["IODOPOVIDONA SOL.JAB.5% X 100 CC",7500],["IODOPOVIDONA SOLUCION 100CC",8000],["IODOPOVIDONA SOLUCION 60CC",5800],["LENTES",6500],["LINIMENTO OLEO CALCA.PARARM X 250 CM",4800],["LINIMENTO OLEO CALCA.PARARM X 500 CM",8900],["IVERMECTINA UNIDAD",1500],["NISTATINA EN CREMA",11000],["OMEPRAZOL 20 UNIDAD",350],["OMEPRAZOL 40 MG.UNIDAD",600],["PÄSTA AL AGUA X 30 GRS",6000],["PASTA AL AGUA X 100 GRS.",14000],["PASTA LASSAR",9500],["PEINE FINO PLASTICO",600],["PEINE FINO ACERO",15000],["PIOJOS PERMETRINA 2% CR.X 1000 GRS.",39000],["PIOJOS PERMETRINA 2% CR. X 500 GRS",22000],["PIOJOS PERMETRINA 2% CREMA x 100 GRS.",9100],["PIOJOS PERMETRINA 2% CREMA xX 50 GRS.",5600],["PIROXICAM POR UNIDAD",250],["SARNA PERMETRINA 5% X 50 GRS",10000],["SARNA PERMETRINA 5% X 100",17500],["REPELENTE DE MOSQUITOS SP.X 50 ML CITRONELLA",10000],["REPELENTE DE MOSQUITOS CR:X GRS:",9500],["TULIPAN PRESERVATIVO",3200],["PRIME PRESERVATIVO",5300],["SAL INGLESA (SULFATO DE MAGNESIO)",600],["SOLUCION FISIOLOGICA CHICA",950],["SOLUCION FISIOLOGICA GRANDE",1200],["SOLUCION FISIOLOGICA SACHET X 500 ML",5528],["SOLUCION DEXTROSA 5% SACHET X 500,L",3560],["SULFATIAZOL POLVO",2400],["SULFATO DE MAGNESIO PV.X 25 GRS.",500],["TALCO MENTOLADO",3500],["TINT DE IODO/ ALC BORICADO/ ALC IODADO",3600],["TOBILLERA PROCER NEOPRENE BAJA T-1-2-3-4",11500],["TOBILLERA PTM NEOPRENE AJUSTABLE T.1-2-3-4",13500],["TRIPLE JARABE",10000],["VASELINA LIQUIDA CHICA (125CM³)",3000],["VASELINA LIQUIDA GRANDE (1000CM³)",20000],["VASELINA LIQUIDA INTERMEDIA (250CM³)",5400],["VASELINA LIQUIDA MEDIANA (500CM³)",9600],["VASELINA SOLIDA 100GR",7100],["VASELINA SOLIDA 250GR",14500],["VASELINA SOLIDA X 500gr.",35000],["VASELINA SOLIDA 30GR",3500],["VASELINA SOLIDA 50GR",4700],["VENDA NRO 5 3 METROS",600],["VENDA NRO 7 3 METROS",900],["VENDA NRO 10 3 METROS",1000],["VENDA NRO 15 3 METROS",1460],["VENDA NRO 20 3 METROS",2000],["VENDA ELASTICA 10 CM X METRO",6500],["LOREM IPSUM",3500],["LOREM IPSUM",120000],["LOREM IPSUM",1000],["HUGGIES CLASSIC PEQUEÑO X 30",6683],["HUGGIES CLASSIC TRIPLE PROT. M(68) G(60) XG(56) XXG(54) XXXG(48)",15150],["HUGGIES PROTECT PLUS AHORRO PEQ X 50",10600],["HUGGIES PROTECT PLUS AHORRO M(68) G(60) XG(52) XXG(50) XXXG(48)",15037],["HUGGIES FLEX CONF R.N LE X 34",11417],["HUGGIES FLEX COMF PEQUEÑO X50 (NUEVO)",14958],["HUGGIES FLEX CONF AHORRO LE M(68) G(60) XG(52) XXG(50) XXXG (48)",20402],["HUGGIES NATURAL C. TOALLA SIRENITA x48 M(68) G(60) XG(52) XXG(50) XXXG(48)",24023],["HUGGIES NATURAL C. PACK MENSUAL XG(100) XXG(96) XXXG(92)",43497],["HUGGIES SUPREME M(68) G(60) XG(52) XXG(50) XXXG(48) \"CR\" AHORRO",23252],["HUGGIES SUPREME PEQUEÑO X 50 \"CR\" AHORRO",17140],["HUGGIES SUPREME RN X 34",13564],["HUGGIES PANTS NATURAL CARE XG (56) XXG (52)",25869],["LITTLE SWIMMER PANTS M/G (10) G/XG (10)",9128],["HUGGIES PANTS FLEXI XXG X 24 \"NUEVO\"",11060],["HUGGIES T/H TRIPLE PROTECCIÓN X 80",4448],["PAMPERS BABYSAN HP M(72) GDE (72) XG(58) XXG(54)",20201],["PAMPERS BABYSAN HP P(52)",11622],["PAMPERS BABYDRY RN X36",12512],["PAMPERS BABYDRY M (72) G (72) XG(58) XXG(54)",23928],["PAMPERS CONFORT SEC XXXG (44) NUEVO",23813],["PAMPERS BABYDRY G (110) XG (96)XXG (88)",37921],["PAMPERS BABYDRY P X56",16981],["PAMPERS DELUXE PROTECT P (36)",14321],["PAMPERS DELUXE PROTECT M (72) G (72) XG(58) XXG(54) XXXG(52) NUEVO",29009],["PAMPERS DELUXE PROTECT G (110) XG (96) XXG (88)",44101],["PAMPERS DELUXE RN X 56",20663],["PAMPERS DELUXE PROTECT RN x36 Hasta 4 kilos",15135],["PAMPERS DELUXE PROTECT RN x36 hasta 6 kilos",14842],["PAMPERS PANTS CONFORT SEC \"AJUSTE\" XG (28)",17472],["PAMPERS PANTS PREMIUM CARE XG(52) XXG (52) XXXG (46)",30520],["PAMPERS SPLASHERS S4 Gdex11 S5 XGx10",9757],["PAÑAL L. COTTON HIPERPACK P(40) M(36) G(32) XG(28) XXG(26)",6210],["PAÑAL L COTTON MEGA AHORRO M(52) G(48) XG(44) XXG(42)",9881],["PALÑAL DUFFY JUNIOR X 30 (NUEVO)",9314],["PAÑAL DUFFY JUNIOR X50",1486],["BABYSEC ULTRA SOFT S.PACK P X 50",9537],["BABYSEC ULTRA JUMBO S.PACK M(68) G(60) XG(52) XXG(50)",13593],["BABYSEC ULTRA SOFT HIPER PACK M(48) G(40) XG(32) XXG(30)",9537],["BABYSEC PREMIUM SOFT JUMBO PACK G(60) XG(48) XXG(44)",15914],["BABYSEC PREMIUM SOFT PACK M(48) G(40) XG(32) XXG(30)",14415],["BABYSEC SUPER PREMIUM R.N X 20",7914],["BABYSEC PREMIUM SOFT P X 50",10823],["MAMADERAS REGALO DISPITA BOLSA",24105],["PAÑOS DESCARTABLES PARA MASCOTAS x10",4390],["PAÑAL ESTRELLA MEGA PEQUEÑO 6X30",6600],["PANAL ESTRELLA HIPERPACK Jr(30) M(44) G (40) XG (36) XXG (34)",10900],["PAÑAL ESTRELLA SUPERPACK JUNIOR (50)",16159],["PANAL ESTRELLA SUPERPACK G (60) XG (52) XXG(50)",16159],["ESTRELLA BABY PREMIUM G(40) XG(36) XXG(34) (INGRESO)",12078],["HENNIA RECTO PLUS Gde X 20",6300],["COMODIN CLASICO XG X 20",8000],["HENNIA RECTO PLUS XG X 20",6248],["COMODIN CLÁSICO XXG X 10",9025],["HENNIA RECTO PLUS GX 50",14779],["COMODIN CLASICO XXG X20",9025],["HENNIA RECTO PLUS XG X 50",15649],["COMODIN CLÁSICO G X50",17978],["HENNIA RECTO PLUS XXG X 50",17162],["COMODIN CLÁSICO XG X50",19228],["HENNIA RECTO CLASICO GX 50",13398],["COMODIN CLÁSICO XXG X50",19819],["HENNIA RECTO CLASICO XG X 50",14187],["COMODIN BASICO G X50",15306],["HENNIA RECTO Gde x100 2DA SELECCIÓN",17875],["COMODIN BASICO XG X50",16636],["HENNIA RECTO XG x100 2DA SELECCION",20625],["COMODIN BASICO XXG X50",19135],["HENNIA RECTO XXG x100 2DA SELECCIÓN",20790],["NONISEC CLASICO GDE X20",7831],["NONINO G x50 RECTO",14018],["NONISEC CLASICO XG X20",8358],["NONINO XG X50 RECTO",15154],["NONINO XXG 50 RECTO",17306],["NONISEC XXG X20",7891],["NONISEC BASICO GDE X50",17121],["NONINO Gde x20 RECTO",6105],["PAÑAL NONISEC BASICO XG X50",17255],["NONINO XG x20 RECTO",6455],["PANAL NONISEC CLASICO GDE X50",19121],["NONINO XXG x20 RECTO",7272],["PAÑAL NONISEC CLASICO XG X50",18838],["COMODIN CLASICO Gde X10",3512],["HIGIESAN PANAL RECTO Gx 20",5392],["COMODIN CLASICO Gde X 20",7349],["COMODIN CLASICO XG X 10",3718],["HIGIESAN PANAL RECTO XG x 20",5543],["NONINO PLUS ELASTIZADO G x16",8935],["COMODIN ANAT 2DA SELECC. G (16)",5599],["NONING PLUS ELASTIZADO EG x16",9710],["COMODIN ANAT 2DA SELECC EG(16)",6259],["NONINO CLASICO ELASTIZADO G x16",7953],["HENNIA ROPA INTERIOR GDE x8",7837],["NONINO CLASICO ELASTIZADO EG x16",8644],["HENNIA ROPA INTERIOR XG x8",8799],["PLENITUD CLASSIC C/BARRERAS x16",13955],["HENNIA ROPA INTERIOR XXG xa",9300],["PLENITUD PROTECT CONTROL DE OLORES X16",20348],["HENNIA ROPA ADVANCE MEDIANO x8",7689],["PLENITUD ROPA INT ACT. PLUS (P/M) (G/XG) x8",12741],["HENNIA ROPA ADVANCE Gde x8",2136184],["PLENITUD ROPA INT ACT. PLUS (P/M) (G/XG) x16",25482],["HENNIA ROPA ADVANCE XG X8",7865],["NONISEC ANAT EXTRA PROTECT EG x16",13870],["HENNIA ROPA ADVANCE XXG X8",8059],["ADULT CARE ROPA INTERIOR M xBu",6555],["NONISEC ANAT ULTRA GD x16",9147],["ADULT CARE ROPA INTERIOR G xâu",7100],["NONISEC ANAT ULTRA XG x16",9940],["ADULT CARE ROPA INTERIOR XG XBu",7255],["NONISEC ROPA INTERIOR GDE x8",8987],["ADULT CARE MAX ROPA INTERIOR M x8u.",6800],["NONISEC ROPA INTERIOR XGDE B",9614],["COMODIN ROPA INTERIOR P/M x8",7542],["ADULT CARE MAX ROPA INTERIOR Gde xви.",7100],["ADULT CARE MAX ROPA INTERIOR XG x8u.",7300],["COMODIN ROPA INTERIOR G/XG X8",7542],["HENNIA ROPA 2DA SELECCIÓN GdeX 10u",5967],["COMODIN ROPA INTERIOR P/M x16",14787],["HENNIA ROPA 2DA SELECCION XG X10 U",6364],["COMODIN ROPA INTERIOR G/XG x16",14787],["HENNIA ROPA 20A SELECCIÓN XXG x10 U",6895],["COMODIN ANAT GDE",4900],["COMODIN ANAT. XG XB",5288],["IG FIT ROPA INTERIOR M/GDE X8",7952],["IG FIT ROPA INTERIOR XG x8u.",8545],["COMODIN ANAT GDE x16",9387],["INDASLIP GRANDE X20 LB",22085],["COMODIN ANAT. XG x16",10048],["INDASEC PANT PLUS INTERIOR M x12u.",15497],["COMODIN ANAT, CHICO x10.",4900],["NONISEC ANAT ULTRA MED xBu",4634],["COMODIN ANAT MED x8",4221],["NONINO ANATOMICO JUVENIL x8u",4193],["ΝΟΝΙΝΟ ΑΝΑTOMICO JUVENIL \"CLASICO\" x8",3709],["GOOD NITES M x 14-Lx11.",33420],["APOSITO DONCELLA POST PARTO X 10",1337],["COMODIN APOSITO X 10 INCONTINENCIA MODERADA (VERDE)",1672],["COMODIN INCONTINENCIA EXTREMA EG x10 (VERDE)",2696],["COMODIN INCONTINENCIA EXTREMA EG x20 (VERDE)",5900],["COMODIN APOSITO X 10 REFUERZA TRADICIONAL (CELESTE)",1505],["COMODIN REFUERZA PANAL ADULTOS G x10 (CELESTE)",1719],["COMODIN APOSITO X 10 Post Parto (ROSA)",1344],["ZALEAS \"LEBON 60X90",4300],["ZALEAS NONΙΝΟ Χ10",4382],["COMODIN REFUERZA PAÑAL ADULTOS G X20 (CELESTE)",3618],["COMODIN REFUERZA PAÑAL ADULTOS XG x10 (CELESTE",2449],["COMODIN REFUERZA PAÑAL ADULTOS XG x20 (CELESTE)",5317],["ZALEAS COMODIN X10",4857],["NONISEC INC. MODERADA 20",3914],["ZALEAS AMBOS x10",4141],["ZALEAS NONISEC x10",5108],["NONISEC INCON FUERTE x20",6100],["NONISEC REF PAÑAL C/GEL x20",3778],["ΝΟΝΙΝΟ ΑΡOSITO INC. FUERTE x20",4400],["NONISEC REF PANAL MAXI C/GEL x20",5323],["NONISEC REF. PAÑAL \"\"SUPER\"\" x20",6335],["NONING APOSITO INC. MODERADA x20",2900],["NONINO REFUERZA PANAL MAXI x20",3936],["NONISEC INC. LEVE x20 (25% MAS DE GEL)",3262],["INDASEC NORMAL x24",9009],["NONINO INC. EXTREMA X20",4500],["INDASEC EXTRA x20",9163],["NONINO APOSITO POST PARTO x10",962],["INDASEC MAXI x15",12269],["HENNIA REFUERZA PAÑAL PLUS x20 (SEVERA)",4250],["INDASEC MAXI GOOD NIGHT x12",12269],["HENNIA REFUERZA PAÑAL ANATOMICO x20",3631],["DONCELLA FEM TOALLA INCONTINENCIA x10 \"MAXI\"",2684],["HENNIA APOSITO INCONTINENCIA EXTREMA XG PLUS x20",4502],["DONCELLA FEM TOALLA INCONTINENCIA 10 \"SUPER\"",3150],["HENNIA APOSITO INCONTINENCIA SEVERA x20",4320],["DONCELLA INCONTINENCIA \"SUPER\" FEM 6x30",10110],["COMODIN INCONTINENCIA FUERTE G x10 (VERDE)",1605],["DONCELLA FEM TOALLA INCONTINENCIA MAXI FEM 6x30",8614],["COMODIN INCONTINENCIA FUERTE G x20 (VERDE)",3805],["TOALLAS ESTRELLA BABY \"C DIARIO\" FLOW P (C/TAPA)",2676],["Q-SOFT DOY PACK X 50 CLASICAS-C/ALDE VIT C",1300],["TOALLAS ESTRELLA BABY \"SENSIBLE FLOW P. (C/TAPA)",2676],["Q-SOFT FLOW PACK PREMIUM X40 CLASICA ALOE S/TAPA",2195],["TOALLAS ESTRELLA BABY FLOW P \"RELAJANTE\"",2676],["Q-SOFT FLOW PACK PREMIUM X40 C/OLEO CALCAREO",2195],["Q-SOFT FLOW P. PREMIUM BABY x 50 ANTIPASPADURAS",2166],["Q-SOFT ADULTOS x 400",3461],["TOALLAS HUMEDAS DUFFY TAPA FLEXIBLE X48U",1700],["COMODIN TOALLA ADULTO X 60",5500],["TOALLAS HUMEDAS DUFFY TAPA FLIP TOP X48U",2000],["NONISEC TOALLA HUMEDA ADULTO ALOE VERA X 60",5272],["TOALLAS C/ALAS POCKET DONCELLA XB",596],["DONCELLA PROTECTOR DIARIO RESPIRABLE X20",534],["DONCELLA TOALLA NOCTURNA (c/alas 28cm largo) X16",1879],["DONCELLA PROTECTOR DUO FORMA X20",606],["DONCELLA TOALLAS C/ALAS DUO PACK X16",1000],["DONCELLA PROTECTOR DIARIO RESPIRABLE X40",1048],["DONCELLA PROTECTOR DIARIO ANATOMICO X20",627],["DONCELLA PROTECTOR DIARIO ANATOMICO X40",840],["DONCELLA TOALLAS C/ALAS DUO PACK X16 C/DEO",745],["OLEO CALCAREO ESTRELLA S/FRAGANCIA X 500 (T. NAR.)",3760],["BABY BASIC OLEO CALCAREO X 500",2880],["OLEO CALCAREO ESTRELLA X 950 (S/FRAG T.NAR)",7792],["BABY BASIC OLEO CALCAREO X 1000",4320],["ÓLEO CALCAREO ESTRELLA X 950 (T/ AMARILLA))",7792],["BUNNY OLEO CALACAREO x 1000 ml",4104],["FECULA BEBE ALGABO EXTRA SUAVE 200GS",3066],["OLEO CALCAREO ESTRELLA X 500 C/MANZ (T. AMARILLA)",4300],["DONCELLA X 70",572],["Q-SOFT PAÑOS DE ALGODÓN PREMIUM X40",1559],["DONCELLA X 140",1196],["ESTRELLA PAÑOS ALGODON X 50",3900],["DONCELLA X 300",2563],["ESTRELLA CLASICO x 300 gr",3177],["DONCELLA X 500",3777],["ESTRELLA CLASICO x 500 gr.",4101],["Q-SOFT HISOPOS X 75",955],["ESTRELLA SUPER X 400 gr",3733],["ESTRELLA POMPONES X 50",1355],["ESTRELLA SUPER X 200 gr",1702],["ESTRELLA DISCOS DE ALGODON x80u.",1709],["ESTRELLLA SUPER X 100 GS",867],["ESTRELLA PAÑOS ALGODON x400.",2233],["ESTRELLA CLASICO X 140 GS",1085],["DONCELLA P. MAMARIOS X24",3000],["ESTRELLA PRE CORTADO X100 GS",1025],["DONNA P. MAMARIOS X24u",3517],["BAÑO FACIL MANZANILLA/ ALOE (20cm x 20cm) X10U",3168],["PRACTIBAÑO COMODIN C/ALOE",2800],["ESPONJA JABONOSA NONISEC C/ALOE Y C/MANZANILLA",2023],["PRACTIBAÑO COMODIN C/MANZANILLA",2519],["CANNON EAU DE COLOGNE DANIELLE/DANIELLE JOLIE x90 ml",5012],["LAS PEPAS NINFA 100ML C/VAPORIZADOR",16470],["LAS PEPAS MITO 100ML C/VAPORIZADOR",16470],["PAULA CAHEN D ANVERS AMOR 60ML C/VAPORIZADOR",13276],["PAULA CAHEN DANVERS PAULA 60ML C/VAPORIZADOR",13276],["PAULA CAHEN D ANVERS ALEGRIA 60 ML C/VAPORIZADOR",13276],["PAULA CAHEN D ANVERS ALMA 60ML C/VAPORIZADOR",13276],["PAULA CAHEN D ANVERS LUZ 60 ML C/VAPORIZADOR",13276],["TOALLAS HUMEDAS TODDLER DELUXE CON ALOE VERA",1820],["TOALLAS HUMEDAS TODDLER DELUXE CON SIN ALOE VERA",1820],["NONINO CLASICO ELASTIZADO G x48",21900],["PAÑAL LIBERTY ELASTIZADO EG X30",16500],["NONINO CLASICO ELASTIZADO XG x48",23000],["NONISEC ROPA INTERIOR GDE x8",7400],["NONISEC ROPA INTERIOR XGDE x8",9600],["NONISEC ROPA INTERIOR",6300],["HUGGIES NATURAL CARE AHORRO MEDx68 3D",23300],["PAÑAL ESTRELLA SUPERPACK Jr (50) G (60) XG (52) XXG(50)",17200]];
-var db=[],cart=[],prev=null,admin=false,vis=[];
-var $=function(i){return document.getElementById(i)};
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-var RXG=/\(\s*(?:Ú|U)NICAMENTE\s+CON\s+RECETA\s*\)|(?:Ú|U)NICAMENTE\s+CON\s+RECETA/gi,RXT=/(?:Ú|U)NICAMENTE\s+CON\s+RECETA/i;
-function fmtN(n){return esc(n).replace(RXG,function(m){return '<span class="rx">'+m+'</span>'})}
-function $$(n){return '$'+(Number(n)||0).toLocaleString('es-AR')}
-function toast(m){var t=$('toast');t.textContent=m;t.className='s';clearTimeout(toast.t);toast.t=setTimeout(function(){t.className=''},1600)}
-function pr(p){var R=CFG.red||10;return Math.max(0,Math.round(p.c*(1+(p.a||0)/100)/R)*R)}
-function norm(l){return l.map(function(x){return{n:String(x.n),c:Number(x.c!=null?x.c:x.p)||0,a:Number(x.a)||0}})}
-function upd(i,k,v){db[i][k?'a':'c']=parseFloat(v)||0;saveDb();lista();$('pp'+i).textContent=$$(pr(db[i]))}
-function load(){try{db=JSON.parse(localStorage.getItem('fp_db')||'null')}catch(e){db=null}
- var sv='';try{sv=localStorage.getItem('fp_sv')||''}catch(e){}
- if(sv!==SEEDV||!Array.isArray(db)||!db.length){db=SEED.map(function(x){return{n:x[0],c:x[1],a:0}});try{localStorage.setItem('fp_sv',SEEDV)}catch(e){}}db=norm(db);saveDb();
- try{cart=JSON.parse(localStorage.getItem('fp_cart')||'[]')}catch(e){cart=[]}}
-function saveDb(){try{localStorage.setItem('fp_db',JSON.stringify(db))}catch(e){toast('No se pudo guardar')}}
-function saveCart(){try{localStorage.setItem('fp_cart',JSON.stringify(cart))}catch(e){}}
-function ir(v){['venta','admin'].forEach(function(x){$(x).style.display=x===v?(x==='venta'?'grid':'block'):'none';$('t-'+x).className='tab '+(x===v?'on':'g')});if(v==='admin')renderAdmin()}
+const $ = id => document.getElementById(id);
 
-/* VENTAS */
-function terms(s){return s.toUpperCase().trim().split(/\s+/).filter(Boolean)}
-function lista(){var w=terms($('q').value);vis=db.filter(function(p){return w.every(function(t){return p.n.toUpperCase().indexOf(t)>-1})});
- var l=vis.slice(0,80);$('lista').innerHTML=l.length?l.map(function(p,i){return '<div class="prod" onclick="add('+i+')"><div class="n">'+fmtN(p.n)+'</div><div class="p">'+$$(pr(p))+'</div><button>+</button></div>'}).join('')+(vis.length>80?'<div class="empty">Hay '+vis.length+' resultados, escribí más letras.</div>':''):'<div class="empty">No se encontró. Podés agregarlo a mano en el carrito.</div>'}
-$('q').addEventListener('input',lista);
-$('q').addEventListener('keydown',function(e){if(e.key==='Enter'&&vis.length){add(0);$('q').value='';lista()}});
-function add(i){var p=vis[i];if(!p)return;var q=pr(p),x=cart.filter(function(c){return c.n===p.n&&c.p===q})[0];if(x)x.c++;else cart.push({n:p.n,c:1,p:q,f:false});drawCart();toast('✔ '+p.n)}
-function manual(){var n=$('mn').value.trim().toUpperCase();if(!n){toast('Escribí el nombre');return}cart.push({n:n,c:1,p:parseInt($('mp').value)||0,f:false});$('mn').value='';$('mp').value='';drawCart()}
-function qty(i,d){cart[i].c+=d;if(cart[i].c<=0)cart.splice(i,1);drawCart()}
-function setP(i,v){cart[i].p=parseInt(v)||0;drawCart()}
-function free(i){cart[i].f=!cart[i].f;drawCart()}
-function vaciar(){cart=[];drawCart()}
-function total(){return cart.reduce(function(a,x){return a+(x.f?0:x.c*x.p)},0)}
-function drawCart(){
- $('cart').innerHTML=cart.length?cart.map(function(x,i){return '<div class="it"><div class="t"><span>'+fmtN(x.n)+'</span><span>'+(x.f?'SIN CARGO':$$(x.c*x.p))+'</span></div><div class="m"><button class="g" onclick="qty('+i+',-1)">−</button><b>'+x.c+'</b><button class="g" onclick="qty('+i+',1)">+</button>$<input type="number" value="'+x.p+'" onchange="setP('+i+',this.value)"><button class="g" onclick="free('+i+')">'+(x.f?'Cobrar':'Sin cargo')+'</button><button class="r" onclick="qty('+i+',-999)">✖</button></div></div>'}).join(''):'<div class="empty">Carrito vacío.</div>';
- $('tot').textContent=$$(total());$('cartbox').classList.toggle('alto',$('cartbox').offsetHeight>innerHeight-90);$('cc').textContent=cart.length?' · '+$$(total())+' ('+cart.reduce(function(a,x){return a+x.c},0)+')':'';$('bp').disabled=!cart.length;saveCart()}
-function fecha(){var d=new Date();return d.toLocaleDateString('es-AR')+' '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})}
-function fTel(t){return String(t).replace(/^(\d{4})(\d{4})$/,'$1-$2')}
-function fWa(t){return String(t).replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2-$3')}
-function saludo(){var h=new Date().getHours();return h<12?'¡BUENOS DÍAS!':h<20?'¡BUENAS TARDES!':'¡BUENAS NOCHES!'}
-function fest(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(m===0&&n<=5)return '¡FELIZ '+d.getFullYear()+'!';if(m!==11)return '';return n<=25?'¡FELIZ NAVIDAD!':'¡PRÓSPERO AÑO NUEVO!'}
-function imprimir(){if(!cart.length)return;
- var css='@page{size:80mm auto;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}body{width:100%;padding:4mm 6mm 10mm;font:600 15px/1.25 Arial,Helvetica,sans-serif;color:#000}.c{text-align:center}.nm{font-size:23px;font-weight:900;letter-spacing:.05em}.sm{font-size:13px;font-weight:600}.ln{border-top:2px solid #000;margin:10px 0}.it{margin-bottom:10px}.it .n{font-size:16px;font-weight:800;word-break:break-word}.r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px}.r b{font-weight:900}.tot{border:3px solid #000;border-radius:6px;padding:6px 6px 8px;margin:8px 0;text-align:center}.tot span{display:block;font-size:16px;font-weight:800;letter-spacing:.1em}.tot b{display:block;font-weight:900;line-height:1.1;white-space:nowrap}';
- var tt=$$(total()),tsz=tt.length<=7?30:tt.length<=9?25:20;
- var h='<html><head><meta charset="utf-8"><style>'+css+'</style></head><body>'+
- '<div class="c"><div class="nm">'+esc(CFG.nombre)+'</div><div class="sm">'+esc(CFG.dir)+'</div><div class="sm">Tel: '+fTel(CFG.tel)+'</div><div class="sm">WhatsApp: '+fWa(CFG.wa)+'</div></div>'+
- '<div class="ln"></div><div class="c"><div class="sm" style="font-weight:800">TICKET NO FISCAL</div><div class="sm">'+fecha()+'</div></div><div class="ln"></div>'+
- cart.map(function(x){return '<div class="it"><div class="n">'+esc(x.n)+'</div><div class="r"><span>'+x.c+' x '+$$(x.p)+'</span><b>'+(x.f?'SIN CARGO':$$(x.c*x.p))+'</b></div></div>'}).join('')+
- '<div class="ln"></div><div class="tot"><span>TOTAL</span><b style="font-size:'+tsz+'px">'+tt+'</b></div><div class="ln"></div>'+
- '<div class="c"><div class="sm" style="font-weight:800">Farmacia de turno</div><div class="sm">'+esc(CFG.turnos.replace('https://',''))+'</div><div style="margin-top:12px;font-size:17px;font-weight:900">GRACIAS POR SU COMPRA</div><div style="margin-top:4px;font-size:16px;font-weight:800">'+saludo()+'</div>'+(fest()?'<div style="margin-top:6px;font-size:19px;font-weight:900">'+fest()+'</div>':'')+'</div></body></html>';
- var o=document.getElementById('pf');if(o)o.remove();var f=document.createElement('iframe');f.id='pf';f.style.cssText='position:fixed;left:-9999px;top:0;width:80mm;height:100px;border:0';document.body.appendChild(f);
- var d=f.contentWindow.document;d.open();d.write(h);d.close();setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert('No se pudo imprimir: '+e.message)}},500);
- vaciar();$('q').focus()}
-/* ADMIN */
-function entrar(){if($('u').value.trim().toLowerCase()===CFG.user&&$('pw').value===CFG.pass){admin=true;$('pw').value='';$('le').textContent='';renderAdmin()}else $('le').textContent='Usuario o contraseña incorrectos.'}
-function salir(){admin=false;renderAdmin();ir('venta');scrollTo(0,0)}
-function renderAdmin(){$('login').style.display=admin?'none':'block';$('panel').style.display=admin?'block':'none';if(admin)editar()}
-function idx(){var w=terms($('aq').value),r=[];db.forEach(function(p,i){if(w.every(function(t){return p.n.toUpperCase().indexOf(t)>-1}))r.push(i)});return r}
-function editar(){var r=idx();$('ed').innerHTML=(r.length?'<div class="mut" style="margin:4px 0">'+r.length+' productos</div>':'')+(r.length?'<div class="ar mut"><span>Producto</span><span>Costo $</span><span>% aum.</span><span>Precio final</span><span></span></div>':'')+r.map(function(i){var p=db[i];return '<div class="ar"><input'+(RXT.test(p.n)?' class="rxin"':'')+' value="'+esc(p.n)+'" onchange="db['+i+'].n=this.value.toUpperCase();saveDb();lista()"><input type="number" step="any" value="'+p.c+'" onchange="upd('+i+',0,this.value)"><input type="number" step="0.1" value="'+p.a+'" onchange="upd('+i+',1,this.value)"><b id="pp'+i+'">'+$$(pr(p))+'</b><button class="r" onclick="borrar('+i+')">✖</button></div>'}).join('')+(r.length?'':'<div class="empty">Sin resultados.</div>')}
-$('aq').addEventListener('input',editar);
-function borrar(i){db.splice(i,1);saveDb();editar();lista()}
-function alta(){var n=$('an').value.trim().toUpperCase(),p=parseFloat($('ap').value);if(!n||isNaN(p)){toast('Completá nombre y costo');return}db.unshift({n:n,c:p,a:parseFloat($('aa').value)||0});saveDb();$('an').value='';$('ap').value='';$('aa').value='';editar();lista();toast('✔ Agregado')}
-function aumento(){var v=parseFloat($('pct').value);if(isNaN(v)){toast('Ingresá un porcentaje');return}
- var ids=$('alc').value==='t'?db.map(function(_,i){return i}):idx();if(!ids.length){toast('Nada para modificar');return}
- prev=db.map(function(p){return{n:p.n,c:p.c,a:p.a}});
- ids.forEach(function(i){db[i].a=v});
- saveDb();editar();lista();toast('Aumento aplicado a '+ids.length+' productos')}
-function deshacer(){if(!prev){toast('No hay nada para deshacer');return}db=prev;prev=null;saveDb();editar();lista();toast('Aumento deshecho')}
-function printFrame(h,w){var o=document.getElementById('pf');if(o)o.remove();var f=document.createElement('iframe');f.id='pf';f.style.cssText='position:fixed;left:-9999px;top:0;width:'+w+';height:100px;border:0';document.body.appendChild(f);var d=f.contentWindow.document;d.open();d.write(h);d.close();setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert('No se pudo imprimir: '+e.message)}},500)}
-function imprimirLista(){var r=idx();if(!r.length){toast('No hay productos para imprimir');return}
- var css='@page{size:A4;margin:12mm}body{font:12px Arial,sans-serif;color:#000}h1{font-size:18px;margin:0 0 2px}p{margin:0 0 10px;color:#444}table{width:100%;border-collapse:collapse}td{padding:4px 6px;border-bottom:1px solid #bbb}td+td{text-align:right;font-weight:700;white-space:nowrap}tr{page-break-inside:avoid}.rx{color:#d00;font-weight:700}';
- printFrame('<html><head><meta charset="utf-8"><style>'+css+'</style></head><body><h1>'+esc(CFG.nombre)+' - Lista de precios</h1><p>'+fecha()+' - '+r.length+' productos</p><table>'+r.map(function(i){var p=db[i];return '<tr><td>'+fmtN(p.n)+'</td><td>'+$$(pr(p))+'</td></tr>'}).join('')+'</table></body></html>','210mm')}
-function cartAbierto(){return !document.querySelector('.lay').classList.contains('sin')}
-function calc(a){document.querySelector('.lay').classList.toggle('sin',!a);try{localStorage.setItem('fp_co',a?'1':'0')}catch(e){}if(a&&innerWidth<=900)setTimeout(function(){$('cartbox').scrollIntoView({behavior:'smooth',block:'start'})},50)}
-function tabCalc(){if($('venta').style.display==='grid')calc(!cartAbierto());else ir('venta')}
-function periodo(){var n=new Date(),h=n.getHours(),dia=h>=8&&h<18,z=new Date(n.getTime()-8*36e5);return{dark:!dia,k:z.getFullYear()+'-'+z.getMonth()+'-'+z.getDate()+(dia?'D':'N')}}
-function temaAuto(){var p=periodo(),m=null;try{m=JSON.parse(localStorage.getItem('fp_tm')||'null')}catch(e){}var osc=(m&&m.k===p.k)?m.d:p.dark;document.documentElement.dataset.theme=osc?'dark':'light'}
-function tema(){var osc=document.documentElement.dataset.theme!=='dark';try{localStorage.setItem('fp_tm',JSON.stringify({k:periodo().k,d:osc}))}catch(e){}temaAuto()}
-temaAuto();setInterval(temaAuto,30000);load();lista();drawCart();ir('venta');try{if(localStorage.getItem('fp_co')==='0')calc(false)}catch(e){}setInterval(function(){if(!admin)location.reload()},1800000);
-</script></body></html>
+// Reloj, saludo y fecha
+function tick(){
+  const d = new Date();
+  $("clock").textContent = d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"});
+  const h = d.getHours();
+  $("saludo").textContent = h < 12 ? "Buenos días" : h < 20 ? "Buenas tardes" : "Buenas noches";
+  $("fecha").textContent = d.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
+}
+tick(); setInterval(tick, 1000);
+
+// Ventana emergente
+function abrirModal(){
+  const m = $("modalPlataforma");
+  m.classList.add("open"); m.setAttribute("aria-hidden","false");
+  m.querySelector(".opt").focus();
+}
+function cerrarModal(){
+  const m = $("modalPlataforma");
+  m.classList.remove("open"); m.setAttribute("aria-hidden","true");
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") cerrarModal();
+  if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
+});
+
+// Buscador
+$("q").addEventListener("input", e => {
+  const t = e.target.value.trim().toLowerCase();
+  let total = 0;
+  document.querySelectorAll("section").forEach(s => {
+    let vis = 0;
+    s.querySelectorAll(".card").forEach(c => {
+      const ok = c.textContent.toLowerCase().includes(t);
+      c.hidden = !ok; if (ok) vis++;
+    });
+    s.hidden = vis === 0; total += vis;
+  });
+  $("empty").style.display = total ? "none" : "block";
+});
+</script>
+</body>
+</html>
